@@ -20,6 +20,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: GraphQL の生成ファイルがスキーマと一致しているか
+        run: npm run codegen && git diff --exit-code src/server/__generated__
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // 自動生成ファイル
     "public/mockServiceWorker.js",
+    "src/**/__generated__/**",
     "storybook-static/**",
     "playwright-report/**",
     "test-results/**",

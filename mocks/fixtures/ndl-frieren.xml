@@ -1,0 +1,196 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>ONE PIECE 尾田栄一郎 - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?title=ONE%20PIECE&amp;creator=%E5%B0%BE%E7%94%B0%E6%A0%84%E4%B8%80%E9%83%8E&amp;cnt=500</link>
+    <description>Search results for title=ONE PIECE creator=尾田栄一郎 cnt=500</description>
+    <language>ja</language>
+    <openSearch:totalResults>5</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>5</openSearch:itemsPerPage>
+    <item>
+      <title>葬送のフリーレン公式ファンブック</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033249615</link>
+      <description><![CDATA[<p>小学館,2024,978-4-09-853106-6<p><ul><li>タイトル：葬送のフリーレン公式ファンブック</li><li>タイトル（読み）：ソウソウ ノ フリーレン コウシキ ファン ブック</li><li>責任表示：山田鐘人 原作,アベツカサ 作画</li><li>シリーズ名：少年サンデーコミックススペシャル</li><li>シリーズ名（読み）：ショウネン サンデー コミックス スペシャル</li><li>NDC(10)：726.101</li></ul>]]></description>
+      <author>山田, 鐘人,山田鐘人 原作,アベツカサ 作画</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033249615</guid>
+      <pubDate>Mon, 3 Jun 2024 19:38:57 +0900</pubDate>
+      <dc:title>葬送のフリーレン公式ファンブック</dc:title>
+      <dcndl:titleTranscription>ソウソウ ノ フリーレン コウシキ ファン ブック</dcndl:titleTranscription>
+      <dc:creator>山田, 鐘人</dc:creator>
+      <dcndl:creatorTranscription>ヤマダ, カネヒト</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>少年サンデーコミックススペシャル</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ショウネン サンデー コミックス スペシャル</dcndl:seriesTitleTranscription>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2024</dc:date>
+      <dcterms:issued>2024.1</dcterms:issued>
+      <dcndl:price>800円</dcndl:price>
+      <dc:extent>156p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-09-853106-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033249615</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23934424</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07519968</dc:identifier>
+      <dc:subject>漫画</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">Y88</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.101</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110788694"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033249615"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16959872"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/098531060000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784098531066"/>
+      <dc:description> 2024</dc:description>
+    </item>
+    <item>
+      <title>葬送のフリーレン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000136-I1971712334786411034</link>
+      <description><![CDATA[<p>VOL.14,小学館,2025,9784098540174<p><ul><li>タイトル：葬送のフリーレン</li><li>タイトル（読み）：ソウソウ ノ フリーレン</li><li>責任表示：山田鐘人原作 ; アベツカサ作画 = FRIEREN</li><li>NDC(10)：726.1</li><li>NDC(9)：726.1</li></ul>]]></description>
+      <author>山田, 鐘人,アベ, ツカサ,山田鐘人原作 ; アベツカサ作画 = FRIEREN</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000136-I1971712334786411034</guid>
+      <pubDate>Fri, 25 Sep 2026 11:13:32 +0900</pubDate>
+      <dc:title>葬送のフリーレン</dc:title>
+      <dcndl:titleTranscription>ソウソウ ノ フリーレン</dcndl:titleTranscription>
+      <dc:creator>山田, 鐘人</dc:creator>
+      <dc:creator>アベ, ツカサ</dc:creator>
+      <dcndl:creatorTranscription>ヤマダ, カネヒト</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>アベ, ツカサ</dcndl:creatorTranscription>
+      <dcndl:volume>VOL.14</dcndl:volume>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.3</dcterms:issued>
+      <dc:identifier xsi:type="dcndl:ISBN">9784098540174</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784098540174</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NIIBibID">BD11063405</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">726.1</dc:subject>
+      <dc:description>表現種別: テキスト (ncrcontent), 静止画 (ncrcontent), 機器種別: 機器不用 (ncrmedia), キャリア種別: 冊子 (ncrcarrier)</dc:description>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1154738124"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1125004550"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002410093427"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000022011"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17128842"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971712334786411034"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/098540170000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784098540174"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>葬送のフリーレン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033987874</link>
+      <description><![CDATA[<p>Vol. 14,小学館,2025,978-4-09-943195-2<p><ul><li>タイトル：葬送のフリーレン</li><li>タイトル（読み）：ソウソウ ノ フリーレン</li><li>責任表示：山田鐘人 原作,アベツカサ 作画</li><li>シリーズ名：少年サンデーコミックス</li><li>シリーズ名（読み）：ショウネン サンデー コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>山田, 鐘人,アベ, ツカサ,山田鐘人 原作,アベツカサ 作画</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033987874</guid>
+      <pubDate>Mon, 7 Apr 2025 19:31:15 +0900</pubDate>
+      <dc:title>葬送のフリーレン</dc:title>
+      <dcndl:titleTranscription>ソウソウ ノ フリーレン</dcndl:titleTranscription>
+      <dc:creator>山田, 鐘人</dc:creator>
+      <dc:creator>アベ, ツカサ</dc:creator>
+      <dcndl:creatorTranscription>ヤマダ, カネヒト</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>アベ, ツカサ</dcndl:creatorTranscription>
+      <dcndl:volume>Vol. 14</dcndl:volume>
+      <dcndl:edition>特別短編小説付き特装版</dcndl:edition>
+      <dcndl:seriesTitle>少年サンデーコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ショウネン サンデー コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.3</dcterms:issued>
+      <dcndl:price>1445円</dcndl:price>
+      <dc:extent>188 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-09-943195-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033987874</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24100373</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033987874"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971715919825483136"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/099431950000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784099431952"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>葬送のフリーレン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000136-I1970870100965589019</link>
+      <description><![CDATA[<p>VOL.15,小学館,2025,9784098543465<p><ul><li>タイトル：葬送のフリーレン</li><li>タイトル（読み）：ソウソウ ノ フリーレン</li><li>責任表示：山田鐘人原作 ; アベツカサ作画 = FRIEREN</li><li>NDC(10)：726.1</li><li>NDC(9)：726.1</li></ul>]]></description>
+      <author>山田, 鐘人,アベ, ツカサ,山田鐘人原作 ; アベツカサ作画 = FRIEREN</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000136-I1970870100965589019</guid>
+      <pubDate>Fri, 25 Sep 2026 11:13:32 +0900</pubDate>
+      <dc:title>葬送のフリーレン</dc:title>
+      <dcndl:titleTranscription>ソウソウ ノ フリーレン</dcndl:titleTranscription>
+      <dc:creator>山田, 鐘人</dc:creator>
+      <dc:creator>アベ, ツカサ</dc:creator>
+      <dcndl:creatorTranscription>ヤマダ, カネヒト</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>アベ, ツカサ</dcndl:creatorTranscription>
+      <dcndl:volume>VOL.15</dcndl:volume>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.12</dcterms:issued>
+      <dc:identifier xsi:type="dcndl:ISBN">9784098543465</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784098543465</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NIIBibID">BD14225310</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">726.1</dc:subject>
+      <dc:description>表現種別: テキスト (ncrcontent), 静止画 (ncrcontent), 機器種別: 機器不用 (ncrmedia), キャリア種別: 冊子 (ncrcarrier)</dc:description>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1154912078"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1125060953"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000091292"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17237885"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970870100965589019"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/098543460000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784098543465"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>葬送のフリーレン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034461652</link>
+      <description><![CDATA[<p>Vol. 15,小学館,2025,978-4-09-943220-1<p><ul><li>タイトル：葬送のフリーレン</li><li>タイトル（読み）：ソウソウ ノ フリーレン</li><li>責任表示：山田鐘人 原作,アベツカサ 作画</li><li>シリーズ名：少年サンデーコミックス</li><li>シリーズ名（読み）：ショウネン サンデー コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>山田, 鐘人,アベ, ツカサ,山田鐘人 原作,アベツカサ 作画</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034461652</guid>
+      <pubDate>Thu, 25 Dec 2025 01:46:40 +0900</pubDate>
+      <dc:title>葬送のフリーレン</dc:title>
+      <dcndl:titleTranscription>ソウソウ ノ フリーレン</dcndl:titleTranscription>
+      <dc:creator>山田, 鐘人</dc:creator>
+      <dc:creator>アベ, ツカサ</dc:creator>
+      <dcndl:creatorTranscription>ヤマダ, カネヒト</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>アベ, ツカサ</dcndl:creatorTranscription>
+      <dcndl:volume>Vol. 15</dcndl:volume>
+      <dcndl:edition>特別短編小説付き特装版</dcndl:edition>
+      <dcndl:seriesTitle>少年サンデーコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ショウネン サンデー コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.12</dcterms:issued>
+      <dcndl:price>1500円</dcndl:price>
+      <dc:extent>174 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-09-943220-1</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034461652</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24203701</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034461652"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970871494898180480"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/099432200000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784099432201"/>
+      <dc:description> 2025</dc:description>
+    </item>
+  </channel>
+</rss>

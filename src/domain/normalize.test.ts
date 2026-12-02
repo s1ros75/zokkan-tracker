@@ -9,6 +9,10 @@ describe('toHalfWidth', () => {
     expect(toHalfWidth('ＯＮＥ　ＰＩＥＣＥ')).toBe('ONE PIECE');
   });
 
+  it('タイトルの飾りの「～」は変換しない', () => {
+    expect(toHalfWidth('薬屋のひとりごと～猫猫の後宮謎解き手帳～')).toBe('薬屋のひとりごと～猫猫の後宮謎解き手帳～');
+  });
+
   it('かな・漢字はそのまま残す', () => {
     expect(toHalfWidth('葬送のフリーレン（１２）')).toBe('葬送のフリーレン(12)');
   });

@@ -52,9 +52,28 @@ describe('searchSeries', () => {
     expect(onePiece.volumes[0].releaseDate).toEqual({ precision: 'MONTH', year: 2026, month: 3, day: null });
   });
 
-  it('同じ作品でも別のシリーズ（magazine）は分ける', async () => {
+  it('漫画以外（ムック）は返さない', async () => {
     const { data } = await execute(`{ searchSeries(query: "ONE PIECE") { title } }`);
-    expect(data.searchSeries.map((s: { title: string }) => s.title)).toEqual(['ONE PIECE', 'ONE PIECE magazine']);
+    expect(data.searchSeries.map((s: { title: string }) => s.title)).toEqual(['ONE PIECE']);
+  });
+
+  it('小説を除き、副題の書き方が違う近刊も同じシリーズに入れる', async () => {
+    const { data } = await execute(
+      `{ searchSeries(query: "薬屋のひとりごと") { title volumes { number isSpecialEdition } } }`,
+    );
+    const byTitle = Object.fromEntries(
+      data.searchSeries.map((s: { title: string; volumes: { number: number; isSpecialEdition: boolean }[] }) => [
+        s.title,
+        s.volumes.map((v) => `${v.number}${v.isSpecialEdition ? '特' : ''}`),
+      ]),
+    );
+    expect(byTitle).toEqual({
+      // 小説（ヒーロー文庫）の16巻は入らない
+      薬屋のひとりごと: ['16', '17'],
+      // NDL本体の22巻（2つの提供元）と、近刊データの23巻（ポストカード付き）がひとつのシリーズになる
+      '薬屋のひとりごと : 猫猫の後宮謎解き手帳': ['22', '22', '23特'],
+      薬屋のひとりごと外伝小蘭回想録: ['1', '2', '2特'],
+    });
   });
 
   it('空の検索語なら空', async () => {
@@ -78,6 +97,12 @@ describe('series', () => {
     expect(data.series).toMatchObject({ id, title: '葬送のフリーレン', author: '山田鐘人' });
     // 14・15巻は2つの提供元から別の ISBN で返る（片方は特装版）。ファンブックは巻数がないので入らない
     expect(data.series.volumes.map((v: { number: number }) => v.number)).toEqual([14, 14, 15, 15]);
+  });
+
+  it('副題のあるシリーズも、ID から近刊まで含めて取れる', async () => {
+    const id = encodeSeriesId({ title: '薬屋のひとりごと : 猫猫の後宮謎解き手帳', author: '日向夏' });
+    const { data } = await execute(`query ($id: ID!) { series(id: $id) { title volumes { number } } }`, { id });
+    expect(data.series.volumes.map((v: { number: number }) => v.number)).toEqual([22, 22, 23]);
   });
 
   it('不正な ID なら null', async () => {

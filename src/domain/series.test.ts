@@ -1,4 +1,12 @@
-import { type BookRecord, groupIntoSeries, normalizeAuthor, normalizeIsbn, seriesKey } from './series';
+import {
+  type BookRecord,
+  groupIntoSeries,
+  isComic,
+  normalizeAuthor,
+  normalizeIsbn,
+  searchTitleFor,
+  seriesKey,
+} from './series';
 
 describe('normalizeAuthor', () => {
   // 2026-12-02 の NDLサーチ検証で、提供元ごとに見つかった書き方
@@ -32,12 +40,59 @@ describe('seriesKey', () => {
   it('タイトルの空白の有無は同じシリーズとみなす（NDL本体と近刊データで書き方が違う）', () => {
     expect(seriesKey('薬屋のひとりごと外伝小蘭回想録', '日向夏')).toBe(seriesKey('薬屋のひとりごと外伝 小蘭回想録', '日向夏'));
   });
+
+  it('副題の区切り（" : " と「～」）の違いは同じシリーズとみなす', () => {
+    expect(seriesKey('薬屋のひとりごと : 猫猫の後宮謎解き手帳', '日向夏')).toBe(
+      seriesKey('薬屋のひとりごと～猫猫の後宮謎解き手帳～', '日向夏'),
+    );
+  });
+
+  it('著者が違えば別のシリーズ', () => {
+    expect(seriesKey('薬屋のひとりごと', '日向夏')).not.toBe(seriesKey('薬屋のひとりごと', 'ねこクラゲ'));
+  });
+});
+
+describe('isComic', () => {
+  // 2026-12-02 の NDLサーチ検証で見つかった分類とレーベル
+  it.each([
+    [{ subjects: ['NDLC:Y84', 'NDC10:726.1'] }],
+    [{ subjects: ['NDC10:726.1', 'NDC9:726.1'] }],
+    [{ labels: ['サンデーGXコミックス'] }],
+    [{ labels: ['ﾋﾞｯｸﾞｶﾞﾝｶﾞﾝｺﾐｯｸｽ'] }],
+    [{ labels: ['SEｺﾐｯｸｽﾌﾟﾚﾐｱﾑ'] }],
+  ])('%j は漫画', (record) => {
+    expect(isComic(record)).toBe(true);
+  });
+
+  it.each([
+    [{ subjects: ['NDLC:KH971', 'NDC10:913.6'], labels: ['ヒーロー文庫'] }], // 小説
+    [{ subjects: ['NDC10:726.101', 'NDLC:Y94'], labels: ['SHUEISHA MOOK'] }], // ムック
+    [{ subjects: ['NDLC:Y89', 'NDC10:726.5'] }], // 画集
+    [{}], // 分類もレーベルもない近刊の小説
+    // 漫画のレーベルから出ている小説。分類があれば分類を優先する
+    [{ subjects: ['NDLC:KH971', 'NDC10:913.6'], labels: ['少年サンデーコミックススペシャル'] }],
+  ])('%j は漫画ではない', (record) => {
+    expect(isComic(record)).toBe(false);
+  });
+});
+
+describe('searchTitleFor', () => {
+  it.each([
+    ['薬屋のひとりごと : 猫猫の後宮謎解き手帳', '薬屋のひとりごと'],
+    ['薬屋のひとりごと～猫猫の後宮謎解き手帳～', '薬屋のひとりごと'],
+    ['薬屋のひとりごと外伝 小蘭回想録', '薬屋のひとりごと外伝 小蘭回想録'],
+    ['ONE PIECE', 'ONE PIECE'],
+  ])('"%s" は "%s" で検索する', (title, expected) => {
+    expect(searchTitleFor(title)).toBe(expected);
+  });
 });
 
 const record = (overrides: Partial<BookRecord>): BookRecord => ({
   title: 'ONE PIECE',
   creators: ['尾田, 栄一郎, 1975-'],
   publisher: '集英社',
+  subjects: ['NDLC:Y84', 'NDC10:726.1'],
+  labels: ['ジャンプコミックス'],
   ...overrides,
 });
 
@@ -86,10 +141,53 @@ describe('groupIntoSeries', () => {
 
   it('巻の多いシリーズから順に返す', () => {
     const series = groupIntoSeries([
-      record({ title: 'ONE PIECE magazine', creators: [], volumeField: 'Vol.10', isbn: '978-4-08-102406-3' }),
+      record({ title: 'ONE PIECE学園', creators: ['小路, 壮平'], volumeField: '11', isbn: '978-4-08-885096-2' }),
       record({ volumeField: '巻114', isbn: '978-4-08-885019-1' }),
       record({ volumeField: '巻115', isbn: '978-4-08-885130-3' }),
     ]);
-    expect(series.map((s) => s.title)).toEqual(['ONE PIECE', 'ONE PIECE magazine']);
+    expect(series.map((s) => s.title)).toEqual(['ONE PIECE', 'ONE PIECE学園']);
+  });
+
+  it('漫画以外（小説・ムック）は使わない', () => {
+    const series = groupIntoSeries([
+      record({
+        title: '薬屋のひとりごと',
+        creators: ['日向, 夏'],
+        volumeField: '16',
+        isbn: '978-4-07-111111-1',
+        subjects: ['NDLC:KH971', 'NDC10:913.6'],
+        labels: ['ヒーロー文庫'],
+      }),
+      record({
+        title: 'ONE PIECE magazine',
+        creators: [],
+        volumeField: 'Vol.10',
+        isbn: '978-4-08-102406-3',
+        subjects: ['NDC10:726.101', 'NDLC:Y94'],
+        labels: ['SHUEISHA MOOK'],
+      }),
+    ]);
+    expect(series).toEqual([]);
+  });
+
+  it('副題の書き方が違う近刊も同じシリーズに入れ、シリーズ名は NDL本体の書き方にする', () => {
+    const series = groupIntoSeries([
+      record({
+        title: '薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23 ポストカード',
+        creators: ['日向 夏'],
+        isbn: '9784099432492',
+        labels: ['サンデーGXコミックス'],
+        subjects: [],
+      }),
+      record({
+        title: '薬屋のひとりごと : 猫猫の後宮謎解き手帳',
+        creators: ['日向, 夏'],
+        volumeField: '22',
+        isbn: '978-4-09-943241-6',
+      }),
+    ]);
+    expect(series).toHaveLength(1);
+    expect(series[0].title).toBe('薬屋のひとりごと : 猫猫の後宮謎解き手帳');
+    expect(series[0].volumes.map((v) => v.number)).toEqual([22, 23]);
   });
 });

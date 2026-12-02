@@ -12,6 +12,10 @@ export type BookRecord = {
   isbn?: string;
   /** 発売日の文字列。NDLサーチの dcterms:issued */
   issued?: string;
+  /** 分類。"NDC10:726.1"、"NDLC:Y84" のように「分類法:コード」の形 */
+  subjects?: string[];
+  /** レーベル名。NDLサーチの dcndl:seriesTitle（"サンデーGXコミックス" など） */
+  labels?: string[];
 };
 
 export type Volume = {
@@ -51,27 +55,65 @@ export function normalizeIsbn(raw: string): string | null {
   return `${body}${(10 - (sum % 10)) % 10}`;
 }
 
-/** シリーズを見分けるキー。タイトルの空白と大文字小文字の違いは無視する */
+/**
+ * シリーズを見分けるキー。空白・区切り記号・大文字小文字・全角半角の違いは無視する。
+ * NDL本体は「薬屋のひとりごと : 猫猫の後宮謎解き手帳」、近刊データは「薬屋のひとりごと～猫猫の後宮謎解き手帳～」と書くため。
+ */
 export function seriesKey(title: string, author: string | null): string {
-  return `${toHalfWidth(title).replace(/\s/g, '').toLowerCase()}|${author ?? ''}`;
+  const normalizedTitle = title
+    .normalize('NFKC')
+    .replace(/[\s:：~～〜・]/g, '')
+    .toLowerCase();
+  return `${normalizedTitle}|${author ?? ''}`;
+}
+
+/**
+ * 漫画かどうか。このアプリは漫画の続刊を追うので、小説・画集・ムックなどは除く。
+ * - 分類が NDLC Y84（漫画）、または NDC がちょうど 726.1（漫画。726.101 はムック・雑誌なので含めない）
+ * - 分類があるときは分類だけで決める。漫画のレーベルから出る小説もあるため（『小説葬送のフリーレン～前奏～』は
+ *   「少年サンデーコミックススペシャル」から出ているが、分類は小説の NDC 913.6）
+ * - 近刊データには分類がないので、そのときだけレーベル名に「コミック」が入っていれば漫画とみなす（半角カナも NFKC で揃える）
+ */
+export function isComic(record: Pick<BookRecord, 'subjects' | 'labels'>): boolean {
+  const subjects = record.subjects ?? [];
+  if (subjects.length > 0) {
+    return subjects.some((s) => s === 'NDLC:Y84' || /^NDC\d*:726\.1$/.test(s));
+  }
+  return (record.labels ?? []).some((label) => /コミック|comic/i.test(label.normalize('NFKC')));
+}
+
+/**
+ * シリーズ ID から NDLサーチを検索し直すときの検索語。
+ * 副題の書き方が提供元で違う（" : " と「～」）ので、副題より前の部分だけで検索して、結果をキーで絞り込む。
+ */
+export function searchTitleFor(seriesTitle: string): string {
+  const main = seriesTitle.split(/\s*[:：]\s*|[～〜]/)[0].trim();
+  return main || seriesTitle;
 }
 
 const PRECISION_RANK: Record<DatePrecision, number> = { DAY: 3, MONTH: 2, YEAR: 1, UNKNOWN: 0 };
 
-type Draft = { series: Series; volumesByIsbn: Map<string, Volume> };
+type Draft = {
+  series: Series;
+  volumesByIsbn: Map<string, Volume>;
+  /** シリーズ名を、巻数の欄がある（NDL本体の）データから取ったか */
+  titleFromVolumeField: boolean;
+};
 
 /**
  * 書誌データを、シリーズと巻にまとめる。
  *
+ * - 漫画以外（小説・画集・ムックなど）は使わない
  * - ISBN のない本は使わない（巻数として使えない値が入っていることが多い）
  * - 同じ ISBN の本が複数の提供元から返ってきたら1冊にまとめ、発売日の精度が高い方を残す
  * - 巻数が読み取れない本（画集、ファンブック、「上」「下」など）はシリーズに入れない
- * - シリーズは「タイトル＋最初の著者」で見分ける
+ * - シリーズは「タイトル＋最初の著者」で見分ける。シリーズ名は、巻数の欄がある NDL本体のデータの書き方を優先する
  */
 export function groupIntoSeries(records: readonly BookRecord[]): Series[] {
   const drafts = new Map<string, Draft>();
 
   for (const record of records) {
+    if (!isComic(record)) continue;
     const isbn = record.isbn ? normalizeIsbn(record.isbn) : null;
     if (!isbn) continue;
 
@@ -80,13 +122,18 @@ export function groupIntoSeries(records: readonly BookRecord[]): Series[] {
 
     const author = record.creators[0] ? normalizeAuthor(record.creators[0]) : null;
     const key = seriesKey(parsed.seriesTitle, author);
+    const hasVolumeField = record.volumeField !== undefined;
     let draft = drafts.get(key);
     if (!draft) {
       draft = {
         series: { title: parsed.seriesTitle, author, publisher: record.publisher ?? null, volumes: [] },
         volumesByIsbn: new Map(),
+        titleFromVolumeField: hasVolumeField,
       };
       drafts.set(key, draft);
+    } else if (hasVolumeField && !draft.titleFromVolumeField) {
+      draft.series.title = parsed.seriesTitle;
+      draft.titleFromVolumeField = true;
     }
 
     const volume: Volume = {

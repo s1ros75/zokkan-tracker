@@ -1,0 +1,412 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>薬屋のひとりごと - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?title=%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8&amp;cnt=500</link>
+    <description>Search results for title=薬屋のひとりごと cnt=500</description>
+    <language>ja</language>
+    <openSearch:totalResults>11</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>11</openSearch:itemsPerPage>
+    <item>
+      <title>薬屋のひとりごと外伝小蘭回想録</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034419633</link>
+      <description><![CDATA[<p>1,スクウェア・エニックス,2025,978-4-301-00195-9<p><ul><li>タイトル：薬屋のひとりごと外伝小蘭回想録</li><li>タイトル（読み）：クスリヤ ノ ヒトリ ゴト ガイデン シャオラン カイソウロク</li><li>責任表示：日向夏 原作,七緒一綺 漫画</li><li>シリーズ名：ビッグガンガンコミックス</li><li>シリーズ名（読み）：ビッグ ガンガン コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>日向, 夏,七緒, 一綺,日向夏 原作,七緒一綺 漫画</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034419633</guid>
+      <pubDate>Thu, 16 Jul 2026 18:27:06 +0900</pubDate>
+      <dc:title>薬屋のひとりごと外伝小蘭回想録</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリ ゴト ガイデン シャオラン カイソウロク</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dc:creator>七緒, 一綺</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナナオ, イツキ</dcndl:creatorTranscription>
+      <dcndl:volume>1</dcndl:volume>
+      <dcndl:seriesTitle>ビッグガンガンコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ビッグ ガンガン コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.11</dcterms:issued>
+      <dcndl:price>700円</dcndl:price>
+      <dc:extent>171 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-301-00195-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034419633</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24196163</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034419633"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784301001959"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと外伝 小蘭回想録（2）</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000137-I9784301009085</link>
+      <description><![CDATA[<p>スクウェア・エニックス,2026-12-09,9784301009085<p><ul><li>タイトル：薬屋のひとりごと外伝 小蘭回想録（2）</li><li>タイトル（読み）：クスリヤノヒトリゴトガイデン シャオランカイソウロク</li><li>責任表示：日向夏 著・文・その他,七緒一綺 著・文・その他,しのとうこ 著・文・その他</li><li>シリーズ名：ﾋﾞｯｸﾞｶﾞﾝｶﾞﾝｺﾐｯｸｽ</li></ul>]]></description>
+      <author>日向夏,七緒一綺,しのとうこ,日向夏 著・文・その他,七緒一綺 著・文・その他,しのとうこ 著・文・その他</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000137-I9784301009085</guid>
+      <pubDate>Wed, 18 Nov 2026 00:41:00 +0900</pubDate>
+      <dc:title>薬屋のひとりごと外伝 小蘭回想録（2）</dc:title>
+      <dcndl:titleTranscription>クスリヤノヒトリゴトガイデン シャオランカイソウロク</dcndl:titleTranscription>
+      <dc:creator>日向夏</dc:creator>
+      <dc:creator>七緒一綺</dc:creator>
+      <dc:creator>しのとうこ</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナナオイツキ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>シノトウコ</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>ﾋﾞｯｸﾞｶﾞﾝｶﾞﾝｺﾐｯｸｽ</dcndl:seriesTitle>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026-12-09</dc:date>
+      <dcterms:issued>2026-12-09</dcterms:issued>
+      <dcndl:price>720</dcndl:price>
+      <dc:identifier xsi:type="dcndl:ISBN">9784301009085</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784301009085</dc:identifier>
+      <dc:description>発売</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784301009085"/>
+      <dc:description> 2026-12-09</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと外伝 小蘭回想録（2）特装版　小冊子付き</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000137-I9784301009092</link>
+      <description><![CDATA[<p>スクウェア・エニックス,2026-12-09,9784301009092<p><ul><li>タイトル：薬屋のひとりごと外伝 小蘭回想録（2）特装版　小冊子付き</li><li>タイトル（読み）：クスリヤノヒトリゴトガイデン シャオランカイソウロクニカントクソウバン　ショウサッシツキ</li><li>責任表示：日向夏 著・文・その他,七緒一綺 著・文・その他,しのとうこ 著・文・その他</li><li>シリーズ名：SEｺﾐｯｸｽﾌﾟﾚﾐｱﾑ</li></ul>]]></description>
+      <author>日向夏,七緒一綺,しのとうこ,日向夏 著・文・その他,七緒一綺 著・文・その他,しのとうこ 著・文・その他</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000137-I9784301009092</guid>
+      <pubDate>Sat, 24 Oct 2026 18:45:00 +0900</pubDate>
+      <dc:title>薬屋のひとりごと外伝 小蘭回想録（2）特装版　小冊子付き</dc:title>
+      <dcndl:titleTranscription>クスリヤノヒトリゴトガイデン シャオランカイソウロクニカントクソウバン　ショウサッシツキ</dcndl:titleTranscription>
+      <dc:creator>日向夏</dc:creator>
+      <dc:creator>七緒一綺</dc:creator>
+      <dc:creator>しのとうこ</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナナオイツキ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>シノトウコ</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>SEｺﾐｯｸｽﾌﾟﾚﾐｱﾑ</dcndl:seriesTitle>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026-12-09</dc:date>
+      <dcterms:issued>2026-12-09</dcterms:issued>
+      <dcndl:price>1380</dcndl:price>
+      <dc:identifier xsi:type="dcndl:ISBN">9784301009092</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784301009092</dc:identifier>
+      <dc:description>発売</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784301009092"/>
+      <dc:description> 2026-12-09</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと : 猫猫の後宮謎解き手帳</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034767727</link>
+      <description><![CDATA[<p>22,小学館,2026,978-4-09-943241-6<p><ul><li>タイトル：薬屋のひとりごと : 猫猫の後宮謎解き手帳</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト : マオマオ ノ コウキュウ ナゾトキ テチョウ</li><li>責任表示：日向夏 原作,倉田三ノ路 作画</li><li>シリーズ名：サンデーGXコミックス</li><li>シリーズ名（読み）：サンデー GX コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>日向, 夏,倉田, 三ノ路,日向夏 原作,倉田三ノ路 作画</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034767727</guid>
+      <pubDate>Thu, 16 Jul 2026 18:27:05 +0900</pubDate>
+      <dc:title>薬屋のひとりごと : 猫猫の後宮謎解き手帳</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト : マオマオ ノ コウキュウ ナゾトキ テチョウ</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dc:creator>倉田, 三ノ路</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>クラタ, ミノジ</dcndl:creatorTranscription>
+      <dcndl:volume>22</dcndl:volume>
+      <dcndl:edition>[マスキングテープ付特装版]</dcndl:edition>
+      <dcndl:seriesTitle>サンデーGXコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>サンデー GX コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.6</dcterms:issued>
+      <dcndl:price>2000円</dcndl:price>
+      <dc:extent>170 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-09-943241-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034767727</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24272221</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034767727"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784099432416"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと : 猫猫の後宮謎解き手帳</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000136-I1970590174356668168</link>
+      <description><![CDATA[<p>22,小学館,2026,9784091582294<p><ul><li>タイトル：薬屋のひとりごと : 猫猫の後宮謎解き手帳</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト : マオマオ ノ コウキュウ ナゾトキ テチョウ</li><li>責任表示：日向夏原作 ; 倉田三ノ路作画 ; しのとうこキャラクター原案</li><li>NDC(10)：726.1</li><li>NDC(9)：726.1</li></ul>]]></description>
+      <author>日向, 夏,倉田, 三ノ路,しの, とうこ,日向夏原作 ; 倉田三ノ路作画 ; しのとうこキャラクター原案</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000136-I1970590174356668168</guid>
+      <pubDate>Fri, 25 Sep 2026 11:13:32 +0900</pubDate>
+      <dc:title>薬屋のひとりごと : 猫猫の後宮謎解き手帳</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト : マオマオ ノ コウキュウ ナゾトキ テチョウ</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dc:creator>倉田, 三ノ路</dc:creator>
+      <dc:creator>しの, とうこ</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>クラタ, ミノジ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>シノ, トウコ</dcndl:creatorTranscription>
+      <dcndl:volume>22</dcndl:volume>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.6</dcterms:issued>
+      <dc:identifier xsi:type="dcndl:ISBN">9784091582294</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784091582294</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NIIBibID">BD19537944</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">726.1</dc:subject>
+      <dc:description>表現種別: テキスト (ncrcontent), 静止画 (ncrcontent), 機器種別: 機器不用 (ncrmedia), キャリア種別: 冊子 (ncrcarrier)</dc:description>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970590174356668168"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/091582290000d0000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784091582294"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23 ポストカードブック付き特装版</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000137-I9784099432492</link>
+      <description><![CDATA[<p>小学館,2026-12-14,9784099432492<p><ul><li>タイトル：薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23 ポストカードブック付き特装版</li><li>タイトル（読み）：クスリヤノヒトリゴト マオマオノコウキュウナゾトキテチョウ 23 ポストカードブックツキトクソウバン</li><li>責任表示：日向 夏 原著,倉田 三ノ路 イラスト,しの とうこ 原著</li><li>シリーズ名：サンデーGXコミックス</li></ul>]]></description>
+      <author>日向 夏,倉田 三ノ路,しの とうこ,日向 夏 原著,倉田 三ノ路 イラスト,しの とうこ 原著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000137-I9784099432492</guid>
+      <pubDate>Mon, 30 Nov 2026 18:28:00 +0900</pubDate>
+      <dc:title>薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23 ポストカードブック付き特装版</dc:title>
+      <dcndl:titleTranscription>クスリヤノヒトリゴト マオマオノコウキュウナゾトキテチョウ 23 ポストカードブックツキトクソウバン</dcndl:titleTranscription>
+      <dc:creator>日向 夏</dc:creator>
+      <dc:creator>倉田 三ノ路</dc:creator>
+      <dc:creator>しの とうこ</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>クラタ ミノジ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>シノ トウコ</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>サンデーGXコミックス</dcndl:seriesTitle>
+      <dc:publisher>小学館</dc:publisher>
+      <dc:publisher>小学館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026-12-14</dc:date>
+      <dcterms:issued>2026-12-14</dcterms:issued>
+      <dcndl:price>2000</dcndl:price>
+      <dc:extent>164p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9784099432492</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784099432492</dc:identifier>
+      <dc:description>発売</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784099432492"/>
+      <dc:description> 2026-12-14</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034103099</link>
+      <description><![CDATA[<p>16,イマジカインフォス,2025,978-4-07-461882-8<p><ul><li>タイトル：薬屋のひとりごと</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト</li><li>責任表示：日向夏</li><li>シリーズ名：ヒーロー文庫</li><li>シリーズ名（読み）：ヒーロー ブンコ</li><li>NDC(10)：913.6</li></ul>]]></description>
+      <author>日向, 夏,日向夏</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034103099</guid>
+      <pubDate>Thu, 16 Jul 2026 18:27:06 +0900</pubDate>
+      <dc:title>薬屋のひとりごと</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:volume>16</dcndl:volume>
+      <dcndl:edition>アニメ第1期シナリオ集付き限定特装版</dcndl:edition>
+      <dcndl:seriesTitle>ヒーロー文庫</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ヒーロー ブンコ</dcndl:seriesTitleTranscription>
+      <dc:publisher>イマジカインフォス</dc:publisher>
+      <dc:publisher>主婦の友社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.6</dcterms:issued>
+      <dcndl:price>4400円</dcndl:price>
+      <dc:extent>319 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-07-461882-8</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034103099</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24188741</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH971</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">913.6</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>頒布</dc:description>
+      <dc:description>付属資料: 397 p (21 cm) : アニメ第1期薬屋のひとりごとシナリオ集</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034103099"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784074618828"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034093533</link>
+      <description><![CDATA[<p>16,イマジカインフォス,2025,978-4-07-461876-7<p><ul><li>タイトル：薬屋のひとりごと</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト</li><li>責任表示：日向夏 [著]</li><li>シリーズ名：ヒーロー文庫</li><li>シリーズ名（読み）：ヒーロー ブンコ</li><li>NDC(10)：913.6</li></ul>]]></description>
+      <author>日向, 夏,日向夏 [著]</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034093533</guid>
+      <pubDate>Thu, 16 Jul 2026 18:27:07 +0900</pubDate>
+      <dc:title>薬屋のひとりごと</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:volume>16</dcndl:volume>
+      <dcndl:seriesTitle>ヒーロー文庫</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ヒーロー ブンコ</dcndl:seriesTitleTranscription>
+      <dc:publisher>イマジカインフォス</dc:publisher>
+      <dc:publisher>主婦の友社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.6</dcterms:issued>
+      <dcndl:price>760円</dcndl:price>
+      <dc:extent>319p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-07-461876-7</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034093533</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24132305</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34740169</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH971</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">913.6</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>頒布</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008001944711"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921182504"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=3473330&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1125011688"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=3884177&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000001751027/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1000405611/"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000020223"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002510014304"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/5058429/"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000038522"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007001485630"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1120524516"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1120676271"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110829369"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1111535483"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000003289641"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034093533"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4798556"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4798938"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959903160462"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/07461876000000000009"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784074618767"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034417140</link>
+      <description><![CDATA[<p>16,スクウェア・エニックス,2025,978-4-301-00194-2<p><ul><li>タイトル：薬屋のひとりごと</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト</li><li>責任表示：日向夏 原作,ねこクラゲ 作画,七緒一綺 構成,しのとうこ キャラクター原案</li><li>シリーズ名：ビッグガンガンコミックス</li><li>シリーズ名（読み）：ビッグ ガンガン コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>日向, 夏,ねこクラゲ,七緒, 一綺,日向夏 原作,ねこクラゲ 作画,七緒一綺 構成,しのとうこ キャラクター原案</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034417140</guid>
+      <pubDate>Thu, 16 Jul 2026 18:27:06 +0900</pubDate>
+      <dc:title>薬屋のひとりごと</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dc:creator>ねこクラゲ</dc:creator>
+      <dc:creator>七緒, 一綺</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ネコクラゲ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナナオ, イツキ</dcndl:creatorTranscription>
+      <dcndl:volume>16</dcndl:volume>
+      <dcndl:seriesTitle>ビッグガンガンコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ビッグ ガンガン コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.11</dcterms:issued>
+      <dcndl:price>700円</dcndl:price>
+      <dc:extent>149p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-301-00194-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034417140</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24196255</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07556420</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1125049934"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000084981"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034417140"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970869404481019919"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784301001942"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>薬屋のひとりごと</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034833191</link>
+      <description><![CDATA[<p>17,スクウェア・エニックス,2026,978-4-301-00655-8<p><ul><li>タイトル：薬屋のひとりごと</li><li>タイトル（読み）：クスリヤ ノ ヒトリゴト</li><li>責任表示：日向夏 原作,ねこクラゲ 作画,七緒一綺 構成,しのとうこ キャラクター原案</li><li>シリーズ名：ビッグガンガンコミックス</li><li>シリーズ名（読み）：ビッグ ガンガン コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>日向, 夏,ねこクラゲ,七緒, 一綺,日向夏 原作,ねこクラゲ 作画,七緒一綺 構成,しのとうこ キャラクター原案</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034833191</guid>
+      <pubDate>Tue, 4 Aug 2026 19:43:00 +0900</pubDate>
+      <dc:title>薬屋のひとりごと</dc:title>
+      <dcndl:titleTranscription>クスリヤ ノ ヒトリゴト</dcndl:titleTranscription>
+      <dc:creator>日向, 夏</dc:creator>
+      <dc:creator>ねこクラゲ</dc:creator>
+      <dc:creator>七緒, 一綺</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガ, ナツ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ネコクラゲ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナナオ, イツキ</dcndl:creatorTranscription>
+      <dcndl:volume>17</dcndl:volume>
+      <dcndl:seriesTitle>ビッグガンガンコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ビッグ ガンガン コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>スクウェア・エニックス</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.7</dcterms:issued>
+      <dcndl:price>700円</dcndl:price>
+      <dc:extent>194p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-301-00655-8</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034833191</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24284445</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07569585</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1126025812"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000142086"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034833191"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970027844019445771"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784301006558"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>小説 薬屋のひとりごと 亡妃の秘宝</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000137-I9784074643950</link>
+      <description><![CDATA[<p>イマジカインフォス,2026-12-09,9784074643950<p><ul><li>タイトル：小説 薬屋のひとりごと 亡妃の秘宝</li><li>タイトル（読み）：ショウセツクスリヤノヒトリゴトボウヒノヒホウ</li><li>責任表示：日向夏 著・文・その他</li></ul>]]></description>
+      <author>日向夏,日向夏 著・文・その他</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000137-I9784074643950</guid>
+      <pubDate>Thu, 12 Nov 2026 18:50:00 +0900</pubDate>
+      <dc:title>小説 薬屋のひとりごと 亡妃の秘宝</dc:title>
+      <dcndl:titleTranscription>ショウセツクスリヤノヒトリゴトボウヒノヒホウ</dcndl:titleTranscription>
+      <dc:creator>日向夏</dc:creator>
+      <dcndl:creatorTranscription>ヒュウガナツ</dcndl:creatorTranscription>
+      <dc:publisher>イマジカインフォス</dc:publisher>
+      <dc:publisher>主婦の友社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026-12-09</dc:date>
+      <dcterms:issued>2026-12-09</dcterms:issued>
+      <dcndl:price>860</dcndl:price>
+      <dc:extent>260p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9784074643950</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9784074643950</dc:identifier>
+      <dc:subject>劇場版</dc:subject>
+      <dc:description>発売</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784074643950"/>
+      <dc:description> 2026-12-09</dc:description>
+    </item>
+  </channel>
+</rss>

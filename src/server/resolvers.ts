@@ -1,6 +1,6 @@
 import { GraphQLError } from 'graphql';
 
-import { type Series, groupIntoSeries, seriesKey } from '@/domain/series';
+import { type Series, groupIntoSeries, searchTitleFor, seriesKey } from '@/domain/series';
 
 import type { Resolvers } from './__generated__/resolvers';
 import type { BookCatalog } from './catalog/types';
@@ -9,8 +9,11 @@ import { decodeSeriesId, encodeSeriesId } from './seriesId';
 
 /** seriesByIds で一度に受け付ける ID の数 */
 const MAX_IDS = 100;
-/** NDLサーチへ同時に送るリクエストの数（同時リクエスト数に非公開の上限があるため控えめにする） */
-const CONCURRENCY = 2;
+/**
+ * シリーズを同時にいくつ取りに行くか。NDLサーチは同時リクエスト数に非公開の上限があり、
+ * 続けて送ると失敗することがあったので、1件ずつ順に取る（表示が遅くなる分はキャッシュで補う予定）。
+ */
+const CONCURRENCY = 1;
 
 const withId = (series: Series): SeriesModel => ({
   ...series,
@@ -21,7 +24,8 @@ async function findSeries(catalog: BookCatalog, id: string): Promise<SeriesModel
   const identity = decodeSeriesId(id);
   if (!identity) return null;
 
-  const records = await catalog.searchByTitle(identity.title);
+  // 副題の書き方が提供元で違うので、副題より前の部分で検索してからキーで絞り込む
+  const records = await catalog.searchByTitle(searchTitleFor(identity.title));
   const key = seriesKey(identity.title, identity.author);
   const found = groupIntoSeries(records).find((s) => seriesKey(s.title, s.author) === key);
   // 検索し直すとタイトルの空白の有無が変わることがあるので、ID は受け取ったものを返す

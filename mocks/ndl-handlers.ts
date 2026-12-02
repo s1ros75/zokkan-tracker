@@ -17,11 +17,17 @@ const EMPTY_RESULT = `<?xml version="1.0" encoding="UTF-8"?>
 
 export const ndlHandlers = [
   http.get(NDL_OPENSEARCH_ENDPOINT, ({ request }) => {
-    const title = new URL(request.url).searchParams.get('title') ?? '';
+    const params = new URL(request.url).searchParams;
+    const title = params.get('title') ?? '';
+    const isJpro = params.get('dpid') === 'jpro';
     const headers = { 'Content-Type': 'application/rss+xml; charset=utf-8' };
 
-    if (title.includes('ONE PIECE')) return new HttpResponse(fixture('ndl-one-piece.xml'), { headers });
+    // 実際の NDLサーチと同じく、「ONE PIECE」は絞り込みなしだと本編が上限 500 件に入らず、jpro に絞ると取れる
+    if (title.includes('ONE PIECE')) {
+      return new HttpResponse(isJpro ? fixture('ndl-one-piece.xml') : EMPTY_RESULT, { headers });
+    }
     if (title.includes('葬送のフリーレン')) return new HttpResponse(fixture('ndl-frieren.xml'), { headers });
+    if (title.includes('薬屋のひとりごと')) return new HttpResponse(fixture('ndl-kusuriya.xml'), { headers });
     if (title.includes('障害テスト')) return new HttpResponse('Service Unavailable', { status: 503 });
     return new HttpResponse(EMPTY_RESULT, { headers });
   }),

@@ -26,10 +26,26 @@ test('発売済みで持っていない巻が「発売済み・未購入」に�
 
   const released = page.getByRole('region', { name: '発売済み・未購入（1件）' });
   await expect(released).toContainText('葬送のフリーレン');
-  await expect(released).toContainText('15巻・2025年12月');
+  await expect(released).toContainText('15巻');
+  await expect(released).toContainText('2025年12月');
+  await expect(released).toContainText('発売済み');
 
   await released.getByRole('link', { name: '葬送のフリーレン' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '葬送のフリーレン' })).toBeVisible();
+});
+
+test('最上部に、今すぐ買える巻の数を出す', async ({ page }) => {
+  await addFrieren(page, 14);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: '発売予定' })).toBeVisible();
+  await expect(page.getByText('今すぐ買える巻が1冊あります。')).toBeVisible();
+});
+
+test('本棚が空なら、アプリの特徴を出す', async ({ page }) => {
+  await page.goto('/');
+  for (const title of ['ブラウザに保存', '登録不要', '国立国会図書館のデータ']) {
+    await expect(page.getByText(title, { exact: true })).toBeVisible();
+  }
 });
 
 test('最新巻まで持っていれば、そう伝える', async ({ page }) => {

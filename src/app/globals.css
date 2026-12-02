@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  /* 日本語のフォント（layout.tsx で読み込む Noto Sans JP）。読み込めないときは端末のフォントを使う */
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo,
+    system-ui, sans-serif;
+}
+
 /*
  * 画面は明るい配色だけで作っている。
  * 端末がダークモードでも明るい配色で表示し、入力欄やスクロールバーもブラウザに明るい配色で描かせる
@@ -10,6 +16,6 @@
 }
 
 body {
-  background-color: var(--color-gray-50);
+  background-color: var(--color-white);
   color: var(--color-gray-900);
 }

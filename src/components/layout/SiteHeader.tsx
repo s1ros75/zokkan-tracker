@@ -14,7 +14,10 @@ export function SiteHeader() {
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-bold text-gray-900">
+        <Link href="/" className="flex items-center gap-2 font-bold text-gray-900">
+          {/* 名前のすぐ横に置く飾りなので、読み上げでは名前だけを読む */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- 小さな SVG なので画像の最適化は要らない */}
+          <img src="/icon.svg" alt="" width={24} height={24} className="size-6" />
           続刊トラッカー
         </Link>
         <nav aria-label="メイン">

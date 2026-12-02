@@ -26,6 +26,17 @@ test.describe('データの出どころの表示', () => {
     await expect(source).toContainText('CiNii Research');
     await expect(source).toContainText('近刊の情報は、実際に発売される本と内容（発売日など）が異なる場合があります。');
 
+    // CC BY 4.0: 提供元が推奨しているように見せない
+    await expect(source).toContainText('各機関がこのアプリを推奨しているものでもありません');
+
+    // CC BY 4.0: 元のデータに加工していることを、具体的に示す
+    const modification = page.getByRole('region', { name: '書誌データの加工について' });
+    await expect(modification).toContainText('元のデータと異なる場合があります');
+    for (const heading of ['選び出し（表示しないデータ）', '表記の変更', 'まとめ方', 'このアプリ独自の判断']) {
+      await expect(modification.getByRole('heading', { level: 3, name: heading })).toBeVisible();
+    }
+    await expect(modification).toContainText('日本以外で出版された版（翻訳版）は表示しません');
+
     const storage = page.getByRole('region', { name: '本棚のデータの保存の仕方' });
     await expect(storage).toContainText('お使いのブラウザの中（IndexedDB）にだけ保存します');
   });

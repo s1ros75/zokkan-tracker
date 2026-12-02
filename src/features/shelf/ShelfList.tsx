@@ -1,46 +1,19 @@
 'use client';
 
-import { useQuery } from '@apollo/client/react';
-import { useLiveQuery } from 'dexie-react-hooks';
 import Link from 'next/link';
-import { useMemo } from 'react';
 
-import { getFragmentData } from '@/gql';
-import { fromGraphQLReleaseDate, todayInJapan } from '@/lib/releaseDate';
-import { useDatabase } from '@/storage/DatabaseProvider';
+import { todayInJapan } from '@/lib/releaseDate';
 
 import { ShelfItemCard } from './ShelfItemCard';
-import { SHELF_ITEM_FRAGMENT, SHELF_SERIES } from './shelfSeries';
-import { type SummaryVolume, summarizeShelfItem } from './summarizeShelfItem';
+import { summarizeShelfItem } from './summarizeShelfItem';
+import { useShelfItems } from './useShelfItems';
 
 /**
  * S03 本棚の一覧。
  * タイトル・著者・持っている巻はブラウザのデータベースから出すので、最新巻の情報が取れなくても一覧は出る。
  */
 export function ShelfList({ today: todayProp }: { today?: string }) {
-  const db = useDatabase();
-
-  // 新しく追加した順
-  const items = useLiveQuery(async () => {
-    const entries = await db.shelf.orderBy('addedAt').reverse().toArray();
-    const ownerships = await db.ownership.bulkGet(entries.map((e) => e.seriesId));
-    return entries.map((entry, i) => ({ entry, ownedNumbers: ownerships[i]?.ownedNumbers ?? [] }));
-  }, [db]);
-
-  const ids = useMemo(() => items?.map((i) => i.entry.seriesId) ?? [], [items]);
-  const { data, loading, error } = useQuery(SHELF_SERIES, { variables: { ids }, skip: ids.length === 0 });
-
-  const volumesById = useMemo(() => {
-    const map = new Map<string, SummaryVolume[]>();
-    for (const series of data?.seriesByIds ?? []) {
-      const { volumes } = getFragmentData(SHELF_ITEM_FRAGMENT, series);
-      map.set(
-        series.id,
-        volumes.map((v) => ({ ...v, releaseDate: fromGraphQLReleaseDate(v.releaseDate) })),
-      );
-    }
-    return map;
-  }, [data]);
+  const { items, volumesById, loadingLatest, latestError } = useShelfItems();
 
   if (items === undefined) {
     return (
@@ -72,7 +45,7 @@ export function ShelfList({ today: todayProp }: { today?: string }) {
       <h2 id="shelf-heading" className="text-lg font-bold text-gray-900">
         登録しているシリーズ（{items.length}件）
       </h2>
-      {error && (
+      {latestError && (
         <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           最新巻の情報を取得できませんでした。持っている巻だけを表示しています。
         </p>
@@ -85,7 +58,7 @@ export function ShelfList({ today: todayProp }: { today?: string }) {
               author={entry.author}
               href={`/series/${encodeURIComponent(entry.seriesId)}`}
               summary={summarizeShelfItem(ownedNumbers, volumesById.get(entry.seriesId), today)}
-              loadingLatest={loading}
+              loadingLatest={loadingLatest}
             />
           </li>
         ))}

@@ -9,6 +9,9 @@ export const NDL_OPENSEARCH_ENDPOINT = 'https://ndlsearch.ndl.go.jp/api/opensear
 /** 1回の検索で取る件数（NDLサーチ OpenSearch の上限は 500） */
 const MAX_RESULTS = 500;
 
+/** 1回のリクエストを待つ時間の上限（ミリ秒）。超えたら失敗にする */
+const REQUEST_TIMEOUT_MS = 30_000;
+
 /** HTTP 429（リクエストが多すぎる）のとき、何回までやり直すか */
 const MAX_RETRIES = 2;
 /** やり直すまでに待つ時間の上限（ミリ秒）。Retry-After がこれより長くても、ここで打ち切る */
@@ -65,11 +68,13 @@ function subjects(nodes: TextNode[] = []): string[] {
   });
 }
 
-/** NDLサーチ OpenSearch の応答（RSS）から、図書の書誌データを取り出す */
-export function parseNdlOpenSearch(xml: string): BookRecord[] {
-  const items: NdlItem[] = parser.parse(xml)?.rss?.channel?.item ?? [];
+/** NDLサーチ OpenSearch の応答（RSS）から、図書の書誌データと、ヒットした全件数を取り出す */
+export function parseNdlOpenSearch(xml: string): { records: BookRecord[]; totalResults: number } {
+  const channel = parser.parse(xml)?.rss?.channel;
+  const items: NdlItem[] = channel?.item ?? [];
+  const totalResults = Number(text(channel?.['openSearch:totalResults'])) || 0;
 
-  return items.flatMap((item): BookRecord[] => {
+  const records = items.flatMap((item): BookRecord[] => {
     const categories = (item.category ?? []).map(text);
     const title = text(item['dc:title']);
     if (!categories.includes('図書') || !title) return [];
@@ -91,6 +96,7 @@ export function parseNdlOpenSearch(xml: string): BookRecord[] {
       },
     ];
   });
+  return { records, totalResults };
 }
 
 /** 国立国会図書館サーチ（OpenSearch）を使う書誌カタログ */
@@ -102,22 +108,29 @@ export class NdlCatalog implements BookCatalog {
   ) {}
 
   /**
-   * タイトルで2回検索して結果をつなげる（重複は groupIntoSeries が ISBN でまとめる）。
+   * タイトルで検索する。
    *
-   * 1. 絞り込みなし: 件数の少ない作品なら古い巻まで取れる
-   * 2. dpid=jpro（出版情報登録センターと連携したデータ）: 「ONE PIECE」のように関連本が多い作品は、
-   *    絞り込みなしだと上限 500 件に本編が1冊も入らない（2026-12-02 検証、全 2,626 件）。
-   *    jpro に絞ると 397 件になり、67巻以降と近刊が取れる
+   * 1. まず絞り込みなしで検索する。近刊データも含まれ、件数の少ない作品なら古い巻まで取れる
+   * 2. ヒットが上限 500 件を超えたときだけ、dpid=jpro（出版情報登録センターと連携したデータ）でも検索してつなげる。
+   *    「ONE PIECE」のように関連本が多い作品は、絞り込みなしだと 500 件に本編が1冊も入らない（2026-12-02 検証、全 2,626 件）。
+   *    jpro に絞ると 397 件になり、67巻以降と近刊が取れる。
+   *    ただし jpro の検索は遅い（『葬送のフリーレン』で 43 秒。絞り込みなしは 3.6 秒）ので、必要なときだけにする
    *
+   * 重複は groupIntoSeries が ISBN でまとめる。
    * NDLサーチは同時リクエスト数に上限があり、続けて送ると失敗することがあったので、1回ずつ順に送る。
    */
   async searchByTitle(title: string): Promise<BookRecord[]> {
-    const all = await this.fetchRecords(title);
-    const jpro = await this.fetchRecords(title, { dpid: 'jpro' });
-    return [...all, ...jpro];
+    const all = await this.fetchPage(title);
+    if (all.totalResults <= MAX_RESULTS) return all.records;
+
+    const jpro = await this.fetchPage(title, { dpid: 'jpro' });
+    return [...all.records, ...jpro.records];
   }
 
-  private async fetchRecords(title: string, extraParams: Record<string, string> = {}): Promise<BookRecord[]> {
+  private async fetchPage(
+    title: string,
+    extraParams: Record<string, string> = {},
+  ): Promise<{ records: BookRecord[]; totalResults: number }> {
     const url = new URL(NDL_OPENSEARCH_ENDPOINT);
     url.searchParams.set('title', title);
     url.searchParams.set('cnt', String(MAX_RESULTS));
@@ -125,7 +138,10 @@ export class NdlCatalog implements BookCatalog {
 
     const doFetch = this.fetchFn ?? fetch;
     for (let attempt = 0; ; attempt++) {
-      const response = await doFetch(url, { headers: { Accept: 'application/rss+xml' } });
+      const response = await doFetch(url, {
+        headers: { Accept: 'application/rss+xml' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
       if (response.status === 429 && attempt < MAX_RETRIES) {
         await this.wait(retryWaitMs(response));
         continue;

@@ -11,9 +11,12 @@ import { NDL_OPENSEARCH_ENDPOINT } from '@/server/catalog/ndl';
  */
 const fixture = (name: string) => readFileSync(path.join(__dirname, 'fixtures', name), 'utf-8');
 
-const EMPTY_RESULT = `<?xml version="1.0" encoding="UTF-8"?>
+/** 本は返さず、ヒットした全件数だけを返す応答 */
+const resultWithoutItems = (totalResults: number) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/"><channel>
-<openSearch:totalResults>0</openSearch:totalResults></channel></rss>`;
+<openSearch:totalResults>${totalResults}</openSearch:totalResults></channel></rss>`;
+
+const EMPTY_RESULT = resultWithoutItems(0);
 
 export const ndlHandlers = [
   http.get(NDL_OPENSEARCH_ENDPOINT, ({ request }) => {
@@ -22,9 +25,9 @@ export const ndlHandlers = [
     const isJpro = params.get('dpid') === 'jpro';
     const headers = { 'Content-Type': 'application/rss+xml; charset=utf-8' };
 
-    // 実際の NDLサーチと同じく、「ONE PIECE」は絞り込みなしだと本編が上限 500 件に入らず、jpro に絞ると取れる
+    // 実際の NDLサーチと同じく、「ONE PIECE」は全 2,626 件ヒットして本編が上限 500 件に入らず、jpro に絞ると取れる
     if (title.includes('ONE PIECE')) {
-      return new HttpResponse(isJpro ? fixture('ndl-one-piece.xml') : EMPTY_RESULT, { headers });
+      return new HttpResponse(isJpro ? fixture('ndl-one-piece.xml') : resultWithoutItems(2626), { headers });
     }
     if (title.includes('葬送のフリーレン')) return new HttpResponse(fixture('ndl-frieren.xml'), { headers });
     if (title.includes('薬屋のひとりごと')) return new HttpResponse(fixture('ndl-kusuriya.xml'), { headers });

@@ -28,17 +28,28 @@ describe('NdlCatalog', () => {
     });
   });
 
-  it('関連本の多い作品も、jpro に絞った検索で本編と近刊が取れる', async () => {
+  describe('jpro に絞った検索', () => {
     const requested: string[] = [];
-    server.events.on('request:start', ({ request }) => {
-      requested.push(new URL(request.url).searchParams.get('dpid') ?? '(なし)');
+
+    beforeEach(() => {
+      requested.length = 0;
+      server.events.on('request:start', ({ request }) => {
+        requested.push(new URL(request.url).searchParams.get('dpid') ?? '(なし)');
+      });
     });
 
-    const records = await catalog.searchByTitle('ONE PIECE');
+    afterEach(() => server.events.removeAllListeners());
 
-    expect(requested).toEqual(['(なし)', 'jpro']);
-    expect(records.map((r) => r.title)).toContain('ONE PIECE 116');
-    server.events.removeAllListeners();
+    it('ヒットが500件を超える作品だけ行い、本編と近刊を取る', async () => {
+      const records = await catalog.searchByTitle('ONE PIECE');
+      expect(requested).toEqual(['(なし)', 'jpro']);
+      expect(records.map((r) => r.title)).toContain('ONE PIECE 116');
+    });
+
+    it('500件以内なら行わない（jpro の検索は遅いため）', async () => {
+      await catalog.searchByTitle('葬送のフリーレン');
+      expect(requested).toEqual(['(なし)']);
+    });
   });
 
   it('近刊データのレーベル（半角カナ）を読む', async () => {

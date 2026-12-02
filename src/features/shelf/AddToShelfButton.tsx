@@ -7,6 +7,7 @@ import { SERIES_CARD_FRAGMENT } from '@/components/series/seriesCardFragment';
 import { Button } from '@/components/ui/Button';
 import { type FragmentType, getFragmentData } from '@/gql';
 import { useDatabase } from '@/storage/DatabaseProvider';
+import { requestPersistentStorage } from '@/storage/persist';
 import { addToShelf } from '@/storage/shelf';
 
 import { AddToShelfDialog } from './AddToShelfDialog';
@@ -30,6 +31,8 @@ export function AddToShelfButton({ series: seriesRef }: { series: FragmentType<t
     await addToShelf(db, { seriesId: series.id, title: series.title, author: series.author, ownedUpTo });
     setOpen(false);
     setMessage(`「${series.title}」を本棚に追加しました`);
+    // データを保存し始めたので、消されにくくするようブラウザに頼む（結果は待たない。認められなくても使える）
+    void requestPersistentStorage();
   };
 
   return (

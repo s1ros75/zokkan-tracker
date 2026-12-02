@@ -1,12 +1,15 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 
-const NAV_ITEMS = [
-  { href: '/', label: 'ホーム' },
-  { href: '/shelf', label: '本棚' },
-  { href: '/search', label: '検索' },
-] as const;
+import { CurrentNavList } from './CurrentNavList';
+import { NavList } from './NavList';
 
-/** 全画面共通のヘッダー */
+/**
+ * 全画面共通のヘッダー。
+ * 今いる画面の印には URL が要るが、URL が前もって分からない画面（/series/[id]）では
+ * URL を読む部分を Suspense の中に置く必要がある（Next.js 16 の Cache Components の決まり）。
+ * 読むまでは印のない同じ項目を出すので、表示はちらつかない。
+ */
 export function SiteHeader() {
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -15,15 +18,9 @@ export function SiteHeader() {
           続刊トラッカー
         </Link>
         <nav aria-label="メイン">
-          <ul className="flex gap-4 text-sm">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-gray-700 hover:text-gray-900 hover:underline">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<NavList pathname={null} />}>
+            <CurrentNavList />
+          </Suspense>
         </nav>
       </div>
     </header>

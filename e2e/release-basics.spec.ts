@@ -56,3 +56,24 @@ test.describe('端末がダークモードのとき', () => {
     expect(results.violations).toEqual([]);
   });
 });
+
+test.describe('アイコンと、今いる画面の表示', () => {
+  test('アプリのアイコンを用意している（Next.js 標準のアイコンではない）', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', /icon\.svg/);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-icon\.png/);
+  });
+
+  for (const [path, label] of [
+    ['/', 'ホーム'],
+    ['/shelf', '本棚'],
+    ['/search', '検索'],
+  ] as const) {
+    test(`${path} では、ヘッダーの「${label}」に今いる画面の印が付く`, async ({ page }) => {
+      await page.goto(path);
+      const nav = page.getByRole('navigation', { name: 'メイン' });
+      await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+    });
+  }
+});

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 続刊トラッカーのアイコン: 本が3冊並び、一番右（次の巻）だけ色が違う -->
+  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <rect x="13" y="16" width="10" height="34" rx="2" fill="#ffffff"/>
+  <rect x="26" y="16" width="10" height="34" rx="2" fill="#ffffff"/>
+  <rect x="39" y="16" width="10" height="34" rx="2" fill="#fbbf24"/>
+  <rect x="13" y="22" width="10" height="2.5" fill="#1d4ed8"/>
+  <rect x="26" y="22" width="10" height="2.5" fill="#1d4ed8"/>
+  <rect x="39" y="22" width="10" height="2.5" fill="#1d4ed8"/>
+  <rect x="11" y="50" width="42" height="3" rx="1.5" fill="#bfdbfe"/>
+</svg>

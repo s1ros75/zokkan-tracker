@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { SeriesCard } from '@/components/series/SeriesCard';
 import { Button } from '@/components/ui/Button';
+import { AddToShelfButton } from '@/features/shelf/AddToShelfButton';
 import { todayInJapan } from '@/lib/releaseDate';
 
 import { SEARCH_SERIES } from './searchSeries';
@@ -54,7 +55,7 @@ export function SearchResults({ query, today: todayProp }: { query: string; toda
       <ul className="mt-3 flex flex-col gap-3">
         {results.map((series) => (
           <li key={series.id}>
-            <SeriesCard series={series} today={today} />
+            <SeriesCard series={series} today={today} action={<AddToShelfButton series={series} />} />
           </li>
         ))}
       </ul>

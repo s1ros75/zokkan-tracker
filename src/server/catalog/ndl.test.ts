@@ -25,6 +25,7 @@ describe('NdlCatalog', () => {
       issued: '2026.3',
       subjects: expect.arrayContaining(['NDLC:Y84']),
       labels: ['ジャンプコミックス'],
+      publicationPlaces: ['JP'],
     });
   });
 
@@ -59,6 +60,11 @@ describe('NdlCatalog', () => {
       await catalog.searchByTitle('葬送のフリーレン');
       expect(requested).toEqual(['(なし)']);
     });
+  });
+
+  it('出版国を読む（翻訳版の見分けに使う）', async () => {
+    const records = await catalog.searchByTitle('SPY×FAMILY');
+    expect(new Set(records.map((r) => r.publicationPlaces?.join(',')))).toEqual(new Set(['JP', 'US', 'FR']));
   });
 
   it('近刊データのレーベル（半角カナ）を読む', async () => {

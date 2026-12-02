@@ -16,6 +16,8 @@ export type BookRecord = {
   subjects?: string[];
   /** レーベル名。NDLサーチの dcndl:seriesTitle（"サンデーGXコミックス" など） */
   labels?: string[];
+  /** 出版国。NDLサーチの dcndl:publicationPlace（"JP"、翻訳版なら "US"・"FR" など） */
+  publicationPlaces?: string[];
 };
 
 export type Volume = {
@@ -94,6 +96,18 @@ export function isComic(record: Pick<BookRecord, 'subjects' | 'labels'>): boolea
   return (record.labels ?? []).some((label) => /コミック|comic/i.test(label.normalize('NFKC')));
 }
 
+/** 日本の出版国コード。提供元によって "JP" と "JA" の両方がある */
+const JAPAN_PLACES = new Set(['JP', 'JA']);
+
+/**
+ * 日本で出た版か。翻訳版（アメリカの VIZ Media、フランスの Kurokawa など）を除くため。
+ * 出版国が書かれていないデータは、ほかの提供元のデータを誤って除かないように日本の版とみなす。
+ */
+export function isJapaneseEdition(record: Pick<BookRecord, 'publicationPlaces'>): boolean {
+  const places = record.publicationPlaces ?? [];
+  return places.length === 0 || places.some((place) => JAPAN_PLACES.has(place.trim().toUpperCase()));
+}
+
 /**
  * シリーズ ID から NDLサーチを検索し直すときの検索語。
  * 副題の書き方が提供元で違う（" : " と「～」）ので、副題より前の部分だけで検索して、結果をキーで絞り込む。
@@ -118,7 +132,7 @@ type Draft = {
 /**
  * 書誌データを、シリーズと巻にまとめる。
  *
- * - 漫画以外（小説・画集・ムックなど）は使わない
+ * - 漫画以外（小説・画集・ムックなど）と、翻訳版（日本以外で出た版）は使わない
  * - ISBN のない本は使わない（巻数として使えない値が入っていることが多い）
  * - 同じ ISBN の本が複数の提供元から返ってきたら1冊にまとめ、発売日の精度が高い方を残す
  * - 巻数が読み取れない本（画集、ファンブック、「上」「下」など）はシリーズに入れない
@@ -128,7 +142,7 @@ export function groupIntoSeries(records: readonly BookRecord[]): Series[] {
   const drafts = new Map<string, Draft>();
 
   for (const record of records) {
-    if (!isComic(record)) continue;
+    if (!isComic(record) || !isJapaneseEdition(record)) continue;
     const isbn = record.isbn ? normalizeIsbn(record.isbn) : null;
     if (!isbn) continue;
 

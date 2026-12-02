@@ -32,6 +32,7 @@ export const ndlHandlers = [
     }
     if (title.includes('葬送のフリーレン')) return new HttpResponse(fixture('ndl-frieren.xml'), { headers });
     if (title.includes('薬屋のひとりごと')) return new HttpResponse(fixture('ndl-kusuriya.xml'), { headers });
+    if (title.includes('SPY×FAMILY')) return new HttpResponse(fixture('ndl-spy-family.xml'), { headers });
     if (title.includes('障害テスト')) return new HttpResponse('Service Unavailable', { status: 503 });
     return new HttpResponse(EMPTY_RESULT, { headers });
   }),

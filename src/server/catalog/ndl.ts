@@ -43,9 +43,16 @@ const parser = new XMLParser({
   // ISBN や巻数の "17" を数値にしない
   parseTagValue: false,
   isArray: (name) =>
-    ['item', 'category', 'dc:creator', 'dc:identifier', 'dc:publisher', 'dc:subject', 'dcndl:seriesTitle'].includes(
-      name,
-    ),
+    [
+      'item',
+      'category',
+      'dc:creator',
+      'dc:identifier',
+      'dc:publisher',
+      'dc:subject',
+      'dcndl:seriesTitle',
+      'dcndl:publicationPlace',
+    ].includes(name),
 });
 
 function text(node: TextNode | undefined): string | undefined {
@@ -64,6 +71,7 @@ type NdlItem = {
   'dcterms:issued'?: TextNode;
   'dc:subject'?: TextNode[];
   'dcndl:seriesTitle'?: TextNode[];
+  'dcndl:publicationPlace'?: TextNode[];
 };
 
 /** 分類を「分類法:コード」の形にする。例: xsi:type="dcndl:NDC10" の 726.1 → "NDC10:726.1"。分類法のないもの（件名）は除く */
@@ -103,6 +111,9 @@ export function parseNdlOpenSearch(xml: string): { records: BookRecord[]; totalR
         issued: text(item['dcterms:issued']),
         subjects: subjects(item['dc:subject']),
         labels: (item['dcndl:seriesTitle'] ?? []).map(text).filter((v): v is string => v !== undefined),
+        publicationPlaces: (item['dcndl:publicationPlace'] ?? [])
+          .map(text)
+          .filter((v): v is string => v !== undefined),
       },
     ];
   });

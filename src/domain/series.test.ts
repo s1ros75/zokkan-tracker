@@ -2,6 +2,7 @@ import {
   type BookRecord,
   groupIntoSeries,
   isComic,
+  isJapaneseEdition,
   normalizeAuthor,
   normalizeIsbn,
   searchTitleFor,
@@ -79,6 +80,17 @@ describe('isComic', () => {
     [{ subjects: ['NDLC:KH971', 'NDC10:913.6'], labels: ['少年サンデーコミックススペシャル'] }],
   ])('%j は漫画ではない', (record) => {
     expect(isComic(record)).toBe(false);
+  });
+});
+
+describe('isJapaneseEdition', () => {
+  // 2026-12-02 の NDLサーチ検証で見つかった出版国（SPY×FAMILY の日本語版・アメリカ版・フランス版など）
+  it.each([[['JP']], [['JA']], [['jp ']], [[]], [undefined]])('出版国 %j は日本の版', (publicationPlaces) => {
+    expect(isJapaneseEdition({ publicationPlaces })).toBe(true);
+  });
+
+  it.each([[['US']], [['FR']], [['CH']]])('出版国 %j は翻訳版', (publicationPlaces) => {
+    expect(isJapaneseEdition({ publicationPlaces })).toBe(false);
   });
 });
 
@@ -175,6 +187,15 @@ describe('groupIntoSeries', () => {
       }),
     ]);
     expect(series).toEqual([]);
+  });
+
+  it('翻訳版（日本以外で出た版）は使わない', () => {
+    const series = groupIntoSeries([
+      record({ title: 'SPY×FAMILY', creators: ['遠藤, 達哉'], volumeField: '18', isbn: '978-4-08-885268-3', publicationPlaces: ['JP'] }),
+      record({ title: 'Spy x family.', creators: ['遠藤, 達哉'], volumeField: '11', isbn: '978-1-9747-4000-1', publicationPlaces: ['US'] }),
+      record({ title: 'Spy x family.', creators: ['遠藤, 達哉'], volumeField: '10', isbn: '979-1-0000-0000-1', publicationPlaces: ['FR'] }),
+    ]);
+    expect(series.map((s) => s.title)).toEqual(['SPY×FAMILY']);
   });
 
   it('かっこ書きの読み方の有無で分かれず、シリーズ名は読み方のない書き方にする', () => {

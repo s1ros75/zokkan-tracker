@@ -76,6 +76,11 @@ describe('searchSeries', () => {
     });
   });
 
+  it('翻訳版（アメリカ版・フランス版）は返さず、日本語版だけを返す', async () => {
+    const { data } = await execute(`{ searchSeries(query: "SPY×FAMILY") { title volumes { number } } }`);
+    expect(data.searchSeries).toEqual([{ title: 'SPY×FAMILY', volumes: [{ number: 17 }, { number: 18 }] }]);
+  });
+
   it('空の検索語なら空', async () => {
     const { data } = await execute(`{ searchSeries(query: "  ") { id } }`);
     expect(data.searchSeries).toEqual([]);

@@ -1,0 +1,225 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>SPY×FAMILY books - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?title=SPY%C3%97FAMILY&amp;mediatype=books&amp;cnt=500</link>
+    <description>Search results for title=SPY×FAMILY mediatype=books cnt=500</description>
+    <language>ja</language>
+    <openSearch:totalResults>6</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>6</openSearch:itemsPerPage>
+    <item>
+      <title>SPY×FAMILY</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034627171</link>
+      <description><![CDATA[<p>17,集英社,2026,978-4-08-885009-2<p><ul><li>タイトル：SPY×FAMILY</li><li>タイトル（読み）：スパイ ファミリー</li><li>責任表示：遠藤達哉 著</li><li>シリーズ名：ジャンプコミックス. JUMP COMICS+</li><li>シリーズ名（読み）：ジャンプ コミックス. ジャンプ コミックス プラス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,遠藤達哉 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034627171</guid>
+      <pubDate>Tue, 21 Apr 2026 19:59:17 +0900</pubDate>
+      <dc:title>SPY×FAMILY</dc:title>
+      <dcndl:titleTranscription>スパイ ファミリー</dcndl:titleTranscription>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>17</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス. JUMP COMICS+</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス. ジャンプ コミックス プラス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.4</dcterms:issued>
+      <dcndl:price>580円</dcndl:price>
+      <dc:extent>1冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-885009-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034627171</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24245608</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07564453</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008002020537"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1155003760"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1126005135"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=2210123970"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034627171"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971715300214085525"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000070650300"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088850092"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>SPY×FAMILY</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034993833</link>
+      <description><![CDATA[<p>18,集英社,2026,978-4-08-885268-3<p><ul><li>タイトル：SPY×FAMILY</li><li>タイトル（読み）：スパイ ファミリー</li><li>責任表示：遠藤達哉 著</li><li>シリーズ名：ジャンプコミックス. JUMP COMICS+</li><li>シリーズ名（読み）：ジャンプ コミックス. ジャンプ コミックス プラス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,遠藤達哉 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034993833</guid>
+      <pubDate>Fri, 20 Nov 2026 02:14:12 +0900</pubDate>
+      <dc:title>SPY×FAMILY</dc:title>
+      <dcndl:titleTranscription>スパイ ファミリー</dcndl:titleTranscription>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>18</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス. JUMP COMICS+</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス. ジャンプ コミックス プラス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.11</dcterms:issued>
+      <dcndl:price>560円</dcndl:price>
+      <dc:extent>1冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-885268-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034993833</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24321948</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07575709</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034993833"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088852683"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>Spy x family.</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032847735</link>
+      <description><![CDATA[<p>1,Kurokawa,2020,9782380710243<p><ul><li>タイトル：Spy x family.</li><li>責任表示：Tatsuya Endo</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,Tatsuya Endo</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032847735</guid>
+      <pubDate>Thu, 30 Oct 2025 20:15:33 +0900</pubDate>
+      <dc:title>Spy x family.</dc:title>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>1</dcndl:volume>
+      <dc:publisher>Kurokawa</dc:publisher>
+      <dcndl:publicationPlace>FR</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2020</dc:date>
+      <dcterms:issued>[2020]</dcterms:issued>
+      <dc:extent>1 volume (unpaged)</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9782380710243</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9782380710243</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032847735</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">1199082926</dc:identifier>
+      <dcndl:genre>Mangas.</dcndl:genre>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">741.5</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>Printed 'manga-style' in the authentic Japanese right-to-left format</dc:description>
+      <dc:description>Cover title</dc:description>
+      <dc:description>Notice réd. d'après la couv</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032847735"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970586434875727026"/>
+      <dc:description> 2020</dc:description>
+    </item>
+    <item>
+      <title>Spy x family.</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032848239</link>
+      <description><![CDATA[<p>10,Kurokawa,2022,9782380712971<p><ul><li>タイトル：Spy x family.</li><li>責任表示：Tatsuya Endo</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,Tatsuya Endo</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032848239</guid>
+      <pubDate>Thu, 30 Oct 2025 20:15:31 +0900</pubDate>
+      <dc:title>Spy x family.</dc:title>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>10</dcndl:volume>
+      <dc:publisher>Kurokawa</dc:publisher>
+      <dcndl:publicationPlace>FR</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2022</dc:date>
+      <dcterms:issued>[2022]</dcterms:issued>
+      <dc:extent>1 volume (unpaged)</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9782380712971</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9782380712971</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032848239</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">1354649241</dc:identifier>
+      <dcndl:genre>Mangas.</dcndl:genre>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">741.5</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>Printed 'manga-style' in the authentic Japanese right-to-left format</dc:description>
+      <dc:description>Trad. du japonais</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032848239"/>
+      <dc:description> 2022</dc:description>
+    </item>
+    <item>
+      <title>Spy x family.</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033097090</link>
+      <description><![CDATA[<p>10,VIZ Media, LLC,2023,9781974740673<p><ul><li>タイトル：Spy x family.</li><li>責任表示：story and art by Tatsuya Endo</li><li>シリーズ名：Shonen Jump</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,story and art by Tatsuya Endo</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033097090</guid>
+      <pubDate>Thu, 30 Oct 2025 20:15:31 +0900</pubDate>
+      <dc:title>Spy x family.</dc:title>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>10</dcndl:volume>
+      <dcndl:edition>Shonen Jump edition</dcndl:edition>
+      <dcndl:seriesTitle>Shonen Jump</dcndl:seriesTitle>
+      <dc:publisher>VIZ Media, LLC</dc:publisher>
+      <dcndl:publicationPlace>US</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>[2023]</dcterms:issued>
+      <dc:extent>158 pages</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9781974740673</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9781974740673</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033097090</dc:identifier>
+      <dc:identifier xsi:type="dcndl:USMARCNO">bl2023112986</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">1402106552</dc:identifier>
+      <dc:subject>Spies--Comic books, strips, etc</dc:subject>
+      <dcndl:genre>adventure story comics.</dcndl:genre>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcterms:LCC">PN6790.J33</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">741.5/952</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>Printed 'manga-style' in the authentic Japanese right-to-left format</dc:description>
+      <dc:description>First published in Japan in 2019 by SHUEISHA Inc., Tokyo</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033097090"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971993809759225300"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>Spy x family.</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033767752</link>
+      <description><![CDATA[<p>11,VIZ Media, LLC,2024,9781974743292<p><ul><li>タイトル：Spy x family.</li><li>責任表示：story and art by Tatsuya Endo</li><li>シリーズ名：Shonen Jump</li></ul>]]></description>
+      <author>遠藤, 達哉, 1980-,story and art by Tatsuya Endo</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033767752</guid>
+      <pubDate>Thu, 30 Oct 2025 20:15:29 +0900</pubDate>
+      <dc:title>Spy x family.</dc:title>
+      <dc:creator>遠藤, 達哉, 1980-</dc:creator>
+      <dcndl:creatorTranscription>エンドウ, タツヤ, 1980-</dcndl:creatorTranscription>
+      <dcndl:volume>11</dcndl:volume>
+      <dcndl:edition>Shonen Jump edition</dcndl:edition>
+      <dcndl:seriesTitle>Shonen Jump</dcndl:seriesTitle>
+      <dc:publisher>VIZ Media, LLC</dc:publisher>
+      <dcndl:publicationPlace>US</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2024</dc:date>
+      <dcterms:issued>[2024]</dcterms:issued>
+      <dc:extent>1 volume (unpaged)</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9781974743292</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9781974743292</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033767752</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">1384411414</dc:identifier>
+      <dc:subject>Spies--Comic books, strips, etc</dc:subject>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcterms:LCC">PN6790.J33</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">741.5/952</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>Printed 'manga-style' in the authentic Japanese right-to-left format</dc:description>
+      <dc:description>First published in Japan in 2019 by SHUEISHA Inc., Tokyo</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033767752"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971712334784404398"/>
+      <dc:description> 2024</dc:description>
+    </item>
+  </channel>
+</rss>

@@ -4,7 +4,7 @@
 import 'fake-indexeddb/auto';
 
 import { ZokkanDatabase } from './db';
-import { addToShelf } from './shelf';
+import { addToShelf, removeFromShelf, setVolumeOwned } from './shelf';
 
 let db: ZokkanDatabase;
 
@@ -39,5 +39,34 @@ describe('addToShelf', () => {
 
     expect((await db.shelf.get('frieren'))?.addedAt).toBe('2026-12-02T10:00:00.000Z');
     expect((await db.ownership.get('frieren'))?.ownedNumbers).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe('setVolumeOwned', () => {
+  it('1冊ずつ付け外しでき、巻数の順に並べて保存する', async () => {
+    await addToShelf(db, { ...frieren, ownedUpTo: 3 });
+    await setVolumeOwned(db, 'frieren', 5, true);
+    await setVolumeOwned(db, 'frieren', 2, false);
+    expect((await db.ownership.get('frieren'))?.ownedNumbers).toEqual([1, 3, 5]);
+  });
+
+  it('同じ巻を2回付けても1つだけ', async () => {
+    await addToShelf(db, { ...frieren, ownedUpTo: 1 });
+    await setVolumeOwned(db, 'frieren', 1, true);
+    expect((await db.ownership.get('frieren'))?.ownedNumbers).toEqual([1]);
+  });
+
+  it('本棚にないシリーズなら何もしない', async () => {
+    expect(await setVolumeOwned(db, 'frieren', 1, true)).toBe(false);
+    expect(await db.ownership.get('frieren')).toBeUndefined();
+  });
+});
+
+describe('removeFromShelf', () => {
+  it('本棚の登録と、持っている巻の記録を消す', async () => {
+    await addToShelf(db, { ...frieren, ownedUpTo: 3 });
+    await removeFromShelf(db, 'frieren');
+    expect(await db.shelf.get('frieren')).toBeUndefined();
+    expect(await db.ownership.get('frieren')).toBeUndefined();
   });
 });

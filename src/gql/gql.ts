@@ -16,10 +16,14 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
 type Documents = {
     "\n  fragment SeriesCard on Series {\n    id\n    title\n    author\n    publisher\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n": typeof types.SeriesCardFragmentDoc,
     "\n  query SearchSeries($query: String!) {\n    searchSeries(query: $query) {\n      id\n      ...SeriesCard\n    }\n  }\n": typeof types.SearchSeriesDocument,
+    "\n  fragment ShelfItem on Series {\n    id\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n": typeof types.ShelfItemFragmentDoc,
+    "\n  query ShelfSeries($ids: [ID!]!) {\n    seriesByIds(ids: $ids) {\n      id\n      ...ShelfItem\n    }\n  }\n": typeof types.ShelfSeriesDocument,
 };
 const documents: Documents = {
     "\n  fragment SeriesCard on Series {\n    id\n    title\n    author\n    publisher\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n": types.SeriesCardFragmentDoc,
     "\n  query SearchSeries($query: String!) {\n    searchSeries(query: $query) {\n      id\n      ...SeriesCard\n    }\n  }\n": types.SearchSeriesDocument,
+    "\n  fragment ShelfItem on Series {\n    id\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n": types.ShelfItemFragmentDoc,
+    "\n  query ShelfSeries($ids: [ID!]!) {\n    seriesByIds(ids: $ids) {\n      id\n      ...ShelfItem\n    }\n  }\n": types.ShelfSeriesDocument,
 };
 
 /**
@@ -44,6 +48,14 @@ export function graphql(source: "\n  fragment SeriesCard on Series {\n    id\n  
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query SearchSeries($query: String!) {\n    searchSeries(query: $query) {\n      id\n      ...SeriesCard\n    }\n  }\n"): (typeof documents)["\n  query SearchSeries($query: String!) {\n    searchSeries(query: $query) {\n      id\n      ...SeriesCard\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  fragment ShelfItem on Series {\n    id\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n"): (typeof documents)["\n  fragment ShelfItem on Series {\n    id\n    volumes {\n      number\n      isbn\n      isSpecialEdition\n      releaseDate {\n        precision\n        year\n        month\n        day\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query ShelfSeries($ids: [ID!]!) {\n    seriesByIds(ids: $ids) {\n      id\n      ...ShelfItem\n    }\n  }\n"): (typeof documents)["\n  query ShelfSeries($ids: [ID!]!) {\n    seriesByIds(ids: $ids) {\n      id\n      ...ShelfItem\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

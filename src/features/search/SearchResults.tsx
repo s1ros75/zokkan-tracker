@@ -1,7 +1,6 @@
 'use client';
 
 import { useQuery } from '@apollo/client/react';
-import { useState } from 'react';
 
 import { SeriesCard } from '@/components/series/SeriesCard';
 import { Button } from '@/components/ui/Button';
@@ -12,7 +11,6 @@ import { SEARCH_SERIES } from './searchSeries';
 
 /** 検索結果。読み込み中・エラー・0件・結果ありの4つの状態を出し分ける */
 export function SearchResults({ query, today: todayProp }: { query: string; today?: string }) {
-  const [today] = useState(() => todayProp ?? todayInJapan());
   const { data, loading, error, refetch } = useQuery(SEARCH_SERIES, {
     variables: { query },
     skip: query === '',
@@ -46,6 +44,9 @@ export function SearchResults({ query, today: todayProp }: { query: string; toda
   if (results.length === 0) {
     return <p className="text-gray-700">「{query}」に一致する漫画が見つかりませんでした。</p>;
   }
+
+  // 今日の日付は、結果が出たあと（ブラウザの中）でだけ求める（画面を前もって生成するときに new Date() は使えないため）
+  const today = todayProp ?? todayInJapan();
 
   return (
     <section aria-labelledby="search-results-heading">

@@ -1,6 +1,11 @@
 import { HttpResponse, type RequestHandler } from 'msw';
 
-import type { SearchSeriesQuery, SearchSeriesQueryVariables } from '@/gql/graphql';
+import type {
+  SearchSeriesQuery,
+  SearchSeriesQueryVariables,
+  ShelfSeriesQuery,
+  ShelfSeriesQueryVariables,
+} from '@/gql/graphql';
 
 import { bff } from './bff';
 import { allSeries } from './data/series';
@@ -13,5 +18,10 @@ export const handlers: RequestHandler[] = [
   bff.query<SearchSeriesQuery, SearchSeriesQueryVariables>('SearchSeries', ({ variables }) => {
     const searchSeries = allSeries.filter((s) => s.title.includes(variables.query));
     return HttpResponse.json({ data: { searchSeries } });
+  }),
+  bff.query<ShelfSeriesQuery, ShelfSeriesQueryVariables>('ShelfSeries', ({ variables }) => {
+    const ids = Array.isArray(variables.ids) ? variables.ids : [variables.ids];
+    const seriesByIds = ids.flatMap((id) => allSeries.filter((s) => s.id === id));
+    return HttpResponse.json({ data: { seriesByIds } });
   }),
 ];

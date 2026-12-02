@@ -11,6 +11,21 @@ export default defineMain({
   async viteFinal(config) {
     const { default: tailwindcss } = await import('@tailwindcss/vite');
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    // テストの途中で Vite がライブラリを見つけて最適化し直すと、ページが再読み込みされてテストが失敗する。
+    // キャッシュのない CI でも起きないように、使うライブラリを最初からまとめて最適化しておく
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      include: [
+        ...(config.optimizeDeps?.include ?? []),
+        '@apollo/client',
+        '@apollo/client/react',
+        '@hookform/resolvers/zod',
+        'dexie',
+        'dexie-react-hooks',
+        'react-hook-form',
+        'zod',
+      ],
+    };
     return config;
   },
 });

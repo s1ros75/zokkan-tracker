@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:stories": "vitest run --project storybook",
+    "test:e2e": "playwright test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -14,13 +20,43 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@storybook/addon-a11y": "^11.0.0",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/addon-vitest": "^11.0.0",
+    "@storybook/nextjs-vite": "^11.0.0",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@tailwindcss/vite": "4.3.3",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/jest": "30.0.0",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "msw": "3.0.8",
+    "msw-storybook-addon": "3.0.3",
+    "playwright": "1.65.2",
+    "storybook": "^11.0.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "ts-node": "10.9.2",
+    "typescript": "^5",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "engines": {
+    "node": ">=22 <23"
   }
 }

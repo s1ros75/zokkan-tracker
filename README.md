@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 続刊トラッカー（仮）
 
-## Getting Started
+集めている漫画の次の巻の発売日を追いかけて、買い忘れと二重買いを防ぐ Web アプリです。
 
-First, run the development server:
+> 開発中です。2027年2月末に MVP を公開する予定です。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 技術スタック
+
+| 分類 | 採用しているもの |
+| --- | --- |
+| フレームワーク | Next.js（App Router）、React、TypeScript |
+| スタイリング | Tailwind CSS |
+| コンポーネント開発 | Storybook（Vite ベース）+ MSW |
+| 単体テスト | Jest + Testing Library |
+| ストーリーのテスト | Vitest（Storybook のテスト機能。アクセシビリティ違反をエラーにする） |
+| E2E テスト | Playwright + axe |
+| CI | GitHub Actions |
+
+## 開発
+
+Node.js 22 を使います。
+
+```sh
+npm install
+npm run dev            # 開発サーバー
+npm run storybook      # Storybook（http://localhost:6006）
+npm test               # 単体テスト（Jest）
+npm run test:stories   # ストーリーのテスト（Vitest + Playwright）
+npm run test:e2e       # E2E テスト（本番ビルドに対して実行）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ディレクトリ構成
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/            # ルーティング（画面は薄く、features を呼ぶだけ）
+  components/ui/  # 共通コンポーネント
+  domain/         # UI に依存しないルール（巻数の取り出し、次の巻など）
+mocks/            # MSW のハンドラー（Storybook・Jest・Playwright で共用）
+e2e/              # Playwright
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## データについて
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+書誌データは[国立国会図書館サーチ](https://ndlsearch.ndl.go.jp/)の API を利用する予定です。

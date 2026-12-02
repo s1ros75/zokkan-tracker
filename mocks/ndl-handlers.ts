@@ -9,7 +9,8 @@ import { NDL_OPENSEARCH_ENDPOINT } from '@/server/catalog/ndl';
  * NDLサーチ OpenSearch のモック（Node.js 専用。Jest と Playwright 実行時の Next.js サーバーで使う）。
  * 応答は 2026-12-02 に実際の API から取った XML を、テストに必要な分だけ残したもの。
  */
-const fixture = (name: string) => readFileSync(path.join(__dirname, 'fixtures', name), 'utf-8');
+// __dirname は Next.js のサーバーにまとめられると変わるので、プロジェクトのルートから辿る
+const fixture = (name: string) => readFileSync(path.join(process.cwd(), 'mocks', 'fixtures', name), 'utf-8');
 
 /** 本は返さず、ヒットした全件数だけを返す応答 */
 const resultWithoutItems = (totalResults: number) => `<?xml version="1.0" encoding="UTF-8"?>

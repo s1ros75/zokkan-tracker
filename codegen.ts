@@ -18,6 +18,19 @@ const config: CodegenConfig = {
         },
       },
     },
+    // 画面側のクエリの型。graphql() に書いたクエリから、結果と変数の型を作る
+    'src/gql/': {
+      documents: ['src/**/*.{ts,tsx}', '!src/server/**', '!src/gql/**'],
+      preset: 'client',
+      presetConfig: {
+        // フラグメントの型を、使うコンポーネントの中でだけ読めるようにする（データの依存をコンポーネントに閉じる）
+        fragmentMasking: { unmaskFunctionName: 'getFragmentData' },
+      },
+      config: {
+        useTypeImports: true,
+        enumsAsTypes: true,
+      },
+    },
   },
 };
 

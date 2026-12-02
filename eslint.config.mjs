@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // 自動生成ファイル
     "public/mockServiceWorker.js",
     "src/**/__generated__/**",
+    "src/gql/**",
     "storybook-static/**",
     "playwright-report/**",
     "test-results/**",

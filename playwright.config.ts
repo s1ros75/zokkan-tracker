@@ -13,9 +13,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  // 本番ビルドに対してテストする
+  // 本番ビルドに対してテストする。NDLサーチへのリクエストは MSW のモックに向ける（src/instrumentation.ts）
   webServer: {
-    command: `npm run build && npx next start -p ${port}`,
+    command: `npm run build && MOCK_NDL=1 npx next start -p ${port}`,
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

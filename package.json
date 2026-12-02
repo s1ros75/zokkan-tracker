@@ -16,16 +16,19 @@
     "codegen": "graphql-codegen --config codegen.ts"
   },
   "dependencies": {
+    "@apollo/client": "4.3.8",
     "fast-xml-parser": "5.12.1",
     "graphql": "17.1.0",
     "graphql-yoga": "6.1.1",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@graphql-codegen/cli": "8.0.0",
+    "@graphql-codegen/client-preset": "7.0.1",
     "@graphql-codegen/typescript": "7.0.1",
     "@graphql-codegen/typescript-resolvers": "7.0.1",
     "@playwright/test": "1.65.2",

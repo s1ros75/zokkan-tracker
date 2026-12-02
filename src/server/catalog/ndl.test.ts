@@ -46,6 +46,15 @@ describe('NdlCatalog', () => {
       expect(records.map((r) => r.title)).toContain('ONE PIECE 116');
     });
 
+    it('どの検索も、資料種別を「図書」に絞る（CD・雑誌記事などを NDLサーチ側で除いて速くする）', async () => {
+      const mediaTypes: (string | null)[] = [];
+      server.events.on('request:start', ({ request }) => {
+        mediaTypes.push(new URL(request.url).searchParams.get('mediatype'));
+      });
+      await catalog.searchByTitle('ONE PIECE');
+      expect(mediaTypes).toEqual(['books', 'books']);
+    });
+
     it('500件以内なら行わない（jpro の検索は遅いため）', async () => {
       await catalog.searchByTitle('葬送のフリーレン');
       expect(requested).toEqual(['(なし)']);

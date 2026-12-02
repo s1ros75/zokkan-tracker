@@ -47,6 +47,12 @@ describe('seriesKey', () => {
     );
   });
 
+  it('かっこ書きの読み方（全角・半角）は無視して同じシリーズとみなす', () => {
+    const key = seriesKey('玄人のひとりごと : 南倍南勝負録', '中島徹');
+    expect(seriesKey('玄人(プロ)のひとりごと : 南倍南勝負録', '中島徹')).toBe(key);
+    expect(seriesKey('玄人（プロ）のひとりごと : 南倍南勝負録', '中島徹')).toBe(key);
+  });
+
   it('著者が違えば別のシリーズ', () => {
     expect(seriesKey('薬屋のひとりごと', '日向夏')).not.toBe(seriesKey('薬屋のひとりごと', 'ねこクラゲ'));
   });
@@ -82,6 +88,7 @@ describe('searchTitleFor', () => {
     ['薬屋のひとりごと～猫猫の後宮謎解き手帳～', '薬屋のひとりごと'],
     ['薬屋のひとりごと外伝 小蘭回想録', '薬屋のひとりごと外伝 小蘭回想録'],
     ['ONE PIECE', 'ONE PIECE'],
+    ['玄人(プロ)のひとりごと : 南倍南勝負録', '玄人のひとりごと'],
   ])('"%s" は "%s" で検索する', (title, expected) => {
     expect(searchTitleFor(title)).toBe(expected);
   });
@@ -168,6 +175,16 @@ describe('groupIntoSeries', () => {
       }),
     ]);
     expect(series).toEqual([]);
+  });
+
+  it('かっこ書きの読み方の有無で分かれず、シリーズ名は読み方のない書き方にする', () => {
+    const series = groupIntoSeries([
+      record({ title: '玄人(プロ)のひとりごと : 南倍南勝負録', creators: ['中島, 徹'], volumeField: '1', isbn: '9784091800011' }),
+      record({ title: '玄人のひとりごと : 南倍南勝負録', creators: ['中島, 徹'], volumeField: '2', isbn: '9784091800028' }),
+    ]);
+    expect(series).toHaveLength(1);
+    expect(series[0].title).toBe('玄人のひとりごと : 南倍南勝負録');
+    expect(series[0].volumes.map((v) => v.number)).toEqual([1, 2]);
   });
 
   it('副題の書き方が違う近刊も同じシリーズに入れ、シリーズ名は NDL本体の書き方にする', () => {

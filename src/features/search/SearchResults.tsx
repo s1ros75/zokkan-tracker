@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { AddToShelfButton } from '@/features/shelf/AddToShelfButton';
 import { todayInJapan } from '@/lib/releaseDate';
 
+import { SearchLoading } from './SearchLoading';
 import { SEARCH_SERIES } from './searchSeries';
 
 /** 検索結果。読み込み中・エラー・0件・結果ありの4つの状態を出し分ける */
@@ -21,12 +22,7 @@ export function SearchResults({ query, today: todayProp }: { query: string; toda
   }
 
   if (loading) {
-    return (
-      <div role="status" className="text-gray-700">
-        <p>「{query}」を検索しています…</p>
-        <p className="mt-1 text-sm text-gray-600">巻数の多い作品は、初回の検索に時間がかかることがあります。</p>
-      </div>
-    );
+    return <SearchLoading query={query} />;
   }
 
   if (error) {

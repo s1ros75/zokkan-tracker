@@ -9,8 +9,18 @@ export const NDL_OPENSEARCH_ENDPOINT = 'https://ndlsearch.ndl.go.jp/api/opensear
 /** 1回の検索で取る件数（NDLサーチ OpenSearch の上限は 500） */
 const MAX_RESULTS = 500;
 
-/** 1回のリクエストを待つ時間の上限（ミリ秒）。超えたら失敗にする */
-const REQUEST_TIMEOUT_MS = 30_000;
+/**
+ * 1回のリクエストを待つ時間の上限（ミリ秒）。超えたら失敗にする。
+ * NDLサーチは返す件数が多いほど遅く（1件あたり約 0.25 秒）、30 秒では足りない作品があったため 60 秒にしている
+ */
+const REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * 資料種別を「図書」に絞る（外部提供インタフェース仕様書 附録２の mediaType）。
+ * CD・DVD・雑誌記事などを NDLサーチの側で除くと件数が減り、速くなる（SPY×FAMILY で 42 秒 → 6.6 秒、2026-12-02 検証）。
+ * 近刊データ（出版情報登録センター）も「図書」に含まれることを確認している
+ */
+const MEDIA_TYPE = 'books';
 
 /** HTTP 429（リクエストが多すぎる）のとき、何回までやり直すか */
 const MAX_RETRIES = 2;
@@ -116,6 +126,8 @@ export class NdlCatalog implements BookCatalog {
    *    jpro に絞ると 397 件になり、67巻以降と近刊が取れる。
    *    ただし jpro の検索は遅い（『葬送のフリーレン』で 43 秒。絞り込みなしは 3.6 秒）ので、必要なときだけにする
    *
+   * どちらの検索も、資料種別を「図書」に絞る（MEDIA_TYPE）
+   *
    * 重複は groupIntoSeries が ISBN でまとめる。
    * NDLサーチは同時リクエスト数に上限があり、続けて送ると失敗することがあったので、1回ずつ順に送る。
    */
@@ -134,6 +146,7 @@ export class NdlCatalog implements BookCatalog {
     const url = new URL(NDL_OPENSEARCH_ENDPOINT);
     url.searchParams.set('title', title);
     url.searchParams.set('cnt', String(MAX_RESULTS));
+    url.searchParams.set('mediatype', MEDIA_TYPE);
     for (const [key, value] of Object.entries(extraParams)) url.searchParams.set(key, value);
 
     const doFetch = this.fetchFn ?? fetch;

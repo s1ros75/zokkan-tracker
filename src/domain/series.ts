@@ -60,11 +60,23 @@ export function normalizeIsbn(raw: string): string | null {
  * NDL本体は「薬屋のひとりごと : 猫猫の後宮謎解き手帳」、近刊データは「薬屋のひとりごと～猫猫の後宮謎解き手帳～」と書くため。
  */
 export function seriesKey(title: string, author: string | null): string {
-  const normalizedTitle = title
-    .normalize('NFKC')
+  const normalizedTitle = withoutReadings(title.normalize('NFKC'))
     .replace(/[\s:：~～〜・]/g, '')
     .toLowerCase();
   return `${normalizedTitle}|${author ?? ''}`;
+}
+
+/**
+ * タイトルの中のかっこ書き（読み方など）を除く。NFKC で全角のかっこも半角にそろえてから使う。
+ * 例: "玄人(プロ)のひとりごと" → "玄人のひとりごと"（同じ作品が、読み方を添えた書き方と添えない書き方の両方で登録されているため）
+ */
+function withoutReadings(title: string): string {
+  return title.replace(/\([^()]*\)/g, '');
+}
+
+/** かっこ書きを含むタイトルか */
+function hasReading(title: string): boolean {
+  return /[(（][^()（）]*[)）]/.test(title);
 }
 
 /**
@@ -87,7 +99,10 @@ export function isComic(record: Pick<BookRecord, 'subjects' | 'labels'>): boolea
  * 副題の書き方が提供元で違う（" : " と「～」）ので、副題より前の部分だけで検索して、結果をキーで絞り込む。
  */
 export function searchTitleFor(seriesTitle: string): string {
-  const main = seriesTitle.split(/\s*[:：]\s*|[～〜]/)[0].trim();
+  // かっこ書き（読み方）もない書き方で登録されていることがあるので、除いて検索する
+  const main = withoutReadings(seriesTitle.normalize('NFKC'))
+    .split(/\s*:\s*|[～〜~]/)[0]
+    .trim();
   return main || seriesTitle;
 }
 
@@ -131,7 +146,11 @@ export function groupIntoSeries(records: readonly BookRecord[]): Series[] {
         titleFromVolumeField: hasVolumeField,
       };
       drafts.set(key, draft);
-    } else if (hasVolumeField && !draft.titleFromVolumeField) {
+    } else if (
+      (hasVolumeField && !draft.titleFromVolumeField) ||
+      // どちらも NDL本体のデータなら、かっこ書き（読み方）のない書き方を優先する
+      (hasVolumeField && hasReading(draft.series.title) && !hasReading(parsed.seriesTitle))
+    ) {
       draft.series.title = parsed.seriesTitle;
       draft.titleFromVolumeField = true;
     }

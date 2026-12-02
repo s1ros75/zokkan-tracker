@@ -9,6 +9,8 @@ import { decodeSeriesId, encodeSeriesId } from './seriesId';
 
 /** seriesByIds で一度に受け付ける ID の数 */
 const MAX_IDS = 100;
+/** 検索語の長さの上限。漫画のタイトルとしては十分長く、極端に長い検索語で NDLサーチに負担をかけないようにする */
+const MAX_QUERY_LENGTH = 100;
 /**
  * シリーズを同時にいくつ取りに行くか。NDLサーチは同時リクエスト数に非公開の上限があり、
  * 続けて送ると失敗することがあったので、1件ずつ順に取る（表示が遅くなる分はキャッシュで補う予定）。
@@ -51,6 +53,9 @@ export const resolvers: Resolvers = {
     async searchSeries(_parent, { query }, { catalog }) {
       const trimmed = query.trim();
       if (trimmed === '') return [];
+      if (trimmed.length > MAX_QUERY_LENGTH) {
+        throw new GraphQLError(`検索語は ${MAX_QUERY_LENGTH} 文字までです`, { extensions: { code: 'BAD_USER_INPUT' } });
+      }
       return groupIntoSeries(await catalog.searchByTitle(trimmed)).map(withId);
     },
 

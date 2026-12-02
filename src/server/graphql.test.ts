@@ -81,6 +81,11 @@ describe('searchSeries', () => {
     expect(data.searchSeries).toEqual([{ title: 'SPY×FAMILY', volumes: [{ number: 17 }, { number: 18 }] }]);
   });
 
+  it('100文字を超える検索語はエラー（NDLサーチには送らない）', async () => {
+    const { errors } = await execute(`query ($q: String!) { searchSeries(query: $q) { id } }`, { q: 'あ'.repeat(101) });
+    expect(errors[0]).toMatchObject({ message: '検索語は 100 文字までです', extensions: { code: 'BAD_USER_INPUT' } });
+  });
+
   it('空の検索語なら空', async () => {
     const { data } = await execute(`{ searchSeries(query: "  ") { id } }`);
     expect(data.searchSeries).toEqual([]);

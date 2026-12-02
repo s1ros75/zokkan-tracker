@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 
 import { Providers } from './providers';
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Providers>
           <SiteHeader />
           {children}
+          <SiteFooter />
         </Providers>
       </body>
     </html>

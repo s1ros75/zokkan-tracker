@@ -6,6 +6,7 @@ import { http, HttpResponse } from 'msw';
 import { server } from '../../../mocks/node';
 
 import { NDL_OPENSEARCH_ENDPOINT, NdlCatalog } from './ndl';
+import { RequestThrottle } from './throttle';
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => server.resetHandlers());
@@ -92,9 +93,14 @@ describe('NdlCatalog', () => {
 
   describe('HTTP 429（リクエストが多すぎる）', () => {
     const waits: number[] = [];
-    const patientCatalog = new NdlCatalog(undefined, async (ms) => {
-      waits.push(ms);
-    });
+    // 429 のやり直しで待つ時間だけを記録したいので、リクエストの間隔は空けない
+    const patientCatalog = new NdlCatalog(
+      undefined,
+      async (ms) => {
+        waits.push(ms);
+      },
+      new RequestThrottle(0),
+    );
 
     beforeEach(() => {
       waits.length = 0;

@@ -2,6 +2,7 @@ import { XMLParser } from 'fast-xml-parser';
 
 import type { BookRecord } from '@/domain/series';
 
+import { RequestThrottle } from './throttle';
 import type { BookCatalog } from './types';
 
 export const NDL_OPENSEARCH_ENDPOINT = 'https://ndlsearch.ndl.go.jp/api/opensearch';
@@ -21,6 +22,9 @@ const REQUEST_TIMEOUT_MS = 60_000;
  * 近刊データ（出版情報登録センター）も「図書」に含まれることを確認している
  */
 const MEDIA_TYPE = 'books';
+
+/** NDLサーチへのリクエストの最小間隔（ミリ秒）。このサーバーから送る速さの上限になる */
+const MIN_REQUEST_INTERVAL_MS = 500;
 
 /** HTTP 429（リクエストが多すぎる）のとき、何回までやり直すか */
 const MAX_RETRIES = 2;
@@ -126,6 +130,8 @@ export class NdlCatalog implements BookCatalog {
   constructor(
     private readonly fetchFn?: typeof fetch,
     private readonly wait: (ms: number) => Promise<unknown> = sleep,
+    // NDLサーチへのリクエストは1件ずつ、間隔を空けて送る（大量アクセスで遮断されないように）
+    private readonly throttle: RequestThrottle = new RequestThrottle(MIN_REQUEST_INTERVAL_MS),
   ) {}
 
   /**
@@ -162,10 +168,12 @@ export class NdlCatalog implements BookCatalog {
 
     const doFetch = this.fetchFn ?? fetch;
     for (let attempt = 0; ; attempt++) {
-      const response = await doFetch(url, {
-        headers: { Accept: 'application/rss+xml' },
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
+      const response = await this.throttle.run(() =>
+        doFetch(url, {
+          headers: { Accept: 'application/rss+xml' },
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        }),
+      );
       if (response.status === 429 && attempt < MAX_RETRIES) {
         await this.wait(retryWaitMs(response));
         continue;

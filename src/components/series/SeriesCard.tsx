@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { Pill } from '@/components/ui/Pill';
 import { formatReleaseDate, releaseDateSortKey } from '@/domain/releaseDate';
 import { type FragmentType, getFragmentData } from '@/gql';
 import { fromGraphQLReleaseDate } from '@/lib/releaseDate';
@@ -25,22 +26,23 @@ export function SeriesCard({ series: seriesRef, today, action }: SeriesCardProps
   const isUpcoming = latestKey !== null && latestKey > today;
 
   return (
-    <article className="flex items-start justify-between gap-4 rounded-lg border border-gray-200 bg-white p-4">
+    <article className="flex flex-col gap-3 rounded-xl border border-gray-300 bg-white p-4 transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
         <h3 className="text-base font-bold break-words text-gray-900">{series.title}</h3>
         <p className="mt-1 text-sm text-gray-600">{[series.author, series.publisher].filter(Boolean).join('・')}</p>
         {latest && latestDate && (
           <p className="mt-2 text-sm text-gray-800">
-            最新 {latest.number}巻（{formatReleaseDate(latestDate)}）
+            最新 <span className="text-base font-bold text-gray-900">{latest.number}巻</span>（
+            {formatReleaseDate(latestDate)}）
             {isUpcoming && (
-              <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">
+              <Pill tone="info" className="ml-2">
                 発売予定
-              </span>
+              </Pill>
             )}
           </p>
         )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 self-end sm:self-auto">{action}</div>}
     </article>
   );
 }

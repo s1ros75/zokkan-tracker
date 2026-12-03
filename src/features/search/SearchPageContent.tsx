@@ -13,7 +13,7 @@ export function SearchPageContent() {
     <>
       {/* 検索語が変わったらフォームを作り直して、入力欄を URL の検索語にそろえる */}
       <SearchForm key={query} initialQuery={query} />
-      <div className="mt-6">
+      <div className="mt-10">
         <SearchResults query={query} />
       </div>
     </>

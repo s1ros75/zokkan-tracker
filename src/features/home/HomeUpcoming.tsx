@@ -13,8 +13,13 @@ import {
   UserRoundX,
 } from 'lucide-react';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-
+import { FeatureStrip, type Feature } from '@/components/layout/FeatureStrip';
+import { PageHero } from '@/components/layout/PageHero';
+import { SectionHeading } from '@/components/layout/SectionHeading';
+import { buttonClasses } from '@/components/ui/Button';
+import type { IconTone } from '@/components/ui/IconBadge';
+import { Notice } from '@/components/ui/Notice';
+import { Pill, type PillTone } from '@/components/ui/Pill';
 import type { NextVolumeStatus } from '@/domain/shelf';
 import { useShelfItems } from '@/features/shelf/useShelfItems';
 import { todayInJapan } from '@/lib/releaseDate';
@@ -25,43 +30,33 @@ import { UPCOMING_GROUPS, type UpcomingGroups, type UpcomingItem, groupUpcoming 
 /** 区分ごとの見た目。色で急ぎ具合が分かるようにする（文字の色はコントラストの足りる濃さにする） */
 const GROUP_STYLE: Record<
   NextVolumeStatus,
-  { Icon: LucideIcon; iconTone: string; pillTone: string; description: string }
+  { Icon: LucideIcon; iconTone: IconTone; pillTone: PillTone; description: string }
 > = {
   RELEASED_NOT_OWNED: {
     Icon: ShoppingBag,
-    iconTone: 'bg-amber-50 text-amber-600',
-    pillTone: 'bg-amber-100 text-amber-900',
+    iconTone: 'amber',
+    pillTone: 'warning',
     description: 'もう発売されていて、まだ持っていない巻です。',
   },
   WITHIN_30_DAYS: {
     Icon: CalendarClock,
-    iconTone: 'bg-blue-50 text-blue-600',
-    pillTone: 'bg-blue-100 text-blue-900',
+    iconTone: 'blue',
+    pillTone: 'info',
     description: '30日以内に発売される巻です。',
   },
   LATER: {
     Icon: CalendarDays,
-    iconTone: 'bg-violet-50 text-violet-600',
-    pillTone: 'bg-violet-100 text-violet-900',
+    iconTone: 'violet',
+    pillTone: 'accent',
     description: 'それより先に発売される巻です。',
   },
   UNKNOWN: {
     Icon: CircleHelp,
-    iconTone: 'bg-gray-100 text-gray-500',
-    pillTone: 'bg-gray-100 text-gray-800',
+    iconTone: 'gray',
+    pillTone: 'neutral',
     description: '次の巻の発売日が、まだ分からないシリーズです。',
   },
 };
-
-/** 最上部の見出しと説明 */
-function Hero({ children }: { children: ReactNode }) {
-  return (
-    <div className="text-center">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">発売予定</h1>
-      <div className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">{children}</div>
-    </div>
-  );
-}
 
 /** 「今すぐ買える巻が1冊あります。30日以内に2冊が発売されます。」のような要約 */
 function summarize(groups: UpcomingGroups): string {
@@ -74,7 +69,7 @@ function summarize(groups: UpcomingGroups): string {
   return parts.length > 0 ? parts.join('') : '近いうちに買う巻はありません。';
 }
 
-const FEATURES: { Icon: LucideIcon; tone: string; title: string; text: string }[] = [
+const FEATURES: Feature[] = [
   {
     Icon: ShieldCheck,
     tone: 'text-emerald-600',
@@ -94,33 +89,20 @@ const FEATURES: { Icon: LucideIcon; tone: string; title: string; text: string }[
 function Welcome() {
   return (
     <div className="flex flex-col gap-10">
-      <Hero>
+      <PageHero title="発売予定">
         <p>
           集めている漫画を本棚に登録すると、
           <br className="hidden sm:inline" />
           次の巻の発売日がここに並びます。買い忘れと二重買いを防ぎます。
         </p>
         <p className="mt-6">
-          <Link
-            href="/search"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-base font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
+          <Link href="/search" className={buttonClasses('primary', 'px-5 py-3 text-base')}>
             <Search aria-hidden className="size-5" />
             漫画を検索して本棚に追加する
           </Link>
         </p>
-      </Hero>
-      <ul className="grid gap-4 rounded-2xl bg-gray-100 p-5 sm:grid-cols-3 sm:p-6">
-        {FEATURES.map(({ Icon, tone, title, text }) => (
-          <li key={title} className="flex items-start gap-3">
-            <Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${tone}`} />
-            <div>
-              <p className="font-bold text-gray-900">{title}</p>
-              <p className="mt-0.5 text-sm text-gray-700">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      </PageHero>
+      <FeatureStrip features={FEATURES} />
     </div>
   );
 }
@@ -144,11 +126,7 @@ function UpcomingCard({ item, status, today }: { item: UpcomingItem; status: Nex
         </p>
         <p className="flex items-center gap-2 text-sm text-gray-800">
           <span>{timing.date}</span>
-          {timing.relative && (
-            <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${GROUP_STYLE[status].pillTone}`}>
-              {timing.relative}
-            </span>
-          )}
+          {timing.relative && <Pill tone={GROUP_STYLE[status].pillTone}>{timing.relative}</Pill>}
         </p>
       </div>
     </article>
@@ -164,9 +142,9 @@ export function HomeUpcoming({ today: todayProp }: { today?: string }) {
 
   if (items === undefined) {
     return (
-      <Hero>
+      <PageHero title="発売予定">
         <p role="status">本棚を読み込んでいます…</p>
-      </Hero>
+      </PageHero>
     );
   }
 
@@ -174,21 +152,21 @@ export function HomeUpcoming({ today: todayProp }: { today?: string }) {
 
   if (loadingLatest) {
     return (
-      <Hero>
+      <PageHero title="発売予定">
         <p role="status">次の巻の発売日を確認しています…</p>
-      </Hero>
+      </PageHero>
     );
   }
 
   if (latestError) {
     return (
       <div className="flex flex-col gap-6">
-        <Hero>
+        <PageHero title="発売予定">
           <p>本棚のシリーズの、次の巻の発売日です。</p>
-        </Hero>
-        <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+        </PageHero>
+        <Notice tone="warning" role="alert">
           次の巻の情報を取得できませんでした。時間をおいてもう一度開いてください。
-        </p>
+        </Notice>
       </div>
     );
   }
@@ -209,39 +187,32 @@ export function HomeUpcoming({ today: todayProp }: { today?: string }) {
   if (visibleGroups.length === 0) {
     return (
       <div className="flex flex-col gap-8">
-        <Hero>
+        <PageHero title="発売予定">
           <p>近いうちに買う巻はありません。</p>
-        </Hero>
-        <div className="flex items-start gap-3 rounded-2xl bg-gray-100 p-5">
-          <BookOpenCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-emerald-600" />
-          <p className="text-gray-800">
-            本棚のシリーズは、分かっている最新巻まですべて持っています。新刊の情報が出たらここに並びます。
-          </p>
-        </div>
+        </PageHero>
+        <Notice tone="info" Icon={BookOpenCheck}>
+          本棚のシリーズは、分かっている最新巻まですべて持っています。新刊の情報が出たらここに並びます。
+        </Notice>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-10">
-      <Hero>
+      <PageHero title="発売予定">
         <p>{summarize(groups)}</p>
-      </Hero>
+      </PageHero>
       {visibleGroups.map(({ status, heading }) => {
         const { Icon, iconTone, description } = GROUP_STYLE[status];
         return (
           <section key={status} aria-labelledby={`upcoming-${status}`}>
-            <div className="flex items-center gap-3">
-              <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${iconTone}`}>
-                <Icon aria-hidden className="size-5" />
-              </span>
-              <div>
-                <h2 id={`upcoming-${status}`} className="text-lg font-bold text-gray-900">
-                  {heading}（{groups[status].length}件）
-                </h2>
-                <p className="text-sm text-gray-600">{description}</p>
-              </div>
-            </div>
+            <SectionHeading
+              id={`upcoming-${status}`}
+              title={`${heading}（${groups[status].length}件）`}
+              Icon={Icon}
+              tone={iconTone}
+              description={description}
+            />
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {groups[status].map((item) => (
                 <li key={item.seriesId}>

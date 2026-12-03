@@ -1,7 +1,12 @@
 'use client';
 
+import { Library, Search } from 'lucide-react';
 import Link from 'next/link';
 
+import { SectionHeading } from '@/components/layout/SectionHeading';
+import { buttonClasses } from '@/components/ui/Button';
+import { IconBadge } from '@/components/ui/IconBadge';
+import { Notice } from '@/components/ui/Notice';
 import { todayInJapan } from '@/lib/releaseDate';
 
 import { ShelfItemCard } from './ShelfItemCard';
@@ -17,7 +22,7 @@ export function ShelfList({ today: todayProp }: { today?: string }) {
 
   if (items === undefined) {
     return (
-      <p role="status" className="text-gray-700">
+      <p role="status" className="text-center text-gray-700">
         本棚を読み込んでいます…
       </p>
     );
@@ -25,13 +30,16 @@ export function ShelfList({ today: todayProp }: { today?: string }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-gray-300 bg-white p-6 text-center">
-        <p className="text-gray-800">本棚はまだ空です。</p>
-        <p className="mt-2">
-          <Link href="/search" className="font-semibold text-blue-800 underline underline-offset-2">
-            漫画を検索して本棚に追加する
-          </Link>
-        </p>
+      <div className="flex flex-col items-center gap-4 rounded-2xl bg-gray-100 px-5 py-10 text-center">
+        <IconBadge Icon={Library} tone="violet" size="lg" />
+        <div>
+          <p className="font-bold text-gray-900">本棚はまだ空です。</p>
+          <p className="mt-1 text-sm text-gray-700">漫画を検索して、持っている巻を登録しましょう。</p>
+        </div>
+        <Link href="/search" className={buttonClasses('primary', 'px-5 py-3 text-base')}>
+          <Search aria-hidden className="size-5" />
+          漫画を検索して本棚に追加する
+        </Link>
       </div>
     );
   }
@@ -42,15 +50,19 @@ export function ShelfList({ today: todayProp }: { today?: string }) {
 
   return (
     <section aria-labelledby="shelf-heading">
-      <h2 id="shelf-heading" className="text-lg font-bold text-gray-900">
-        登録しているシリーズ（{items.length}件）
-      </h2>
+      <SectionHeading
+        id="shelf-heading"
+        title={`登録しているシリーズ（${items.length}件）`}
+        Icon={Library}
+        tone="violet"
+        description="タイトルを選ぶと、巻ごとに持っているかを付け外しできます。"
+      />
       {latestError && (
-        <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <Notice tone="warning" role="alert" className="mt-4 text-sm">
           最新巻の情報を取得できませんでした。持っている巻だけを表示しています。
-        </p>
+        </Notice>
       )}
-      <ul className="mt-3 flex flex-col gap-3">
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {items.map(({ entry, ownedNumbers }) => (
           <li key={entry.seriesId}>
             <ShelfItemCard

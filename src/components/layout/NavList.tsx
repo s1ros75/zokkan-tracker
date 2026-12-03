@@ -8,7 +8,7 @@ import { NAV_ITEMS, isCurrentNav } from './navItems';
  */
 export function NavList({ pathname }: { pathname: string | null }) {
   return (
-    <ul className="flex gap-4 text-sm">
+    <ul className="flex gap-1 text-sm">
       {NAV_ITEMS.map((item) => {
         const current = pathname !== null && isCurrentNav(item.href, pathname);
         return (
@@ -18,8 +18,8 @@ export function NavList({ pathname }: { pathname: string | null }) {
               aria-current={current ? 'page' : undefined}
               className={
                 current
-                  ? 'font-bold text-gray-900 underline decoration-2 underline-offset-4'
-                  : 'text-gray-700 hover:text-gray-900 hover:underline'
+                  ? 'block rounded-full bg-gray-100 px-3 py-1.5 font-bold text-gray-900'
+                  : 'block rounded-full px-3 py-1.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900'
               }
             >
               {item.label}

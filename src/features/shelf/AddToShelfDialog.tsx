@@ -53,13 +53,13 @@ export function AddToShelfDialog({ seriesTitle, latestVolume, onClose, onSubmit 
       aria-labelledby={titleId}
       // Esc キーで閉じたときに、親の状態も閉じたことにする
       onClose={onClose}
-      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-lg p-0 shadow-xl backdrop:bg-black/40"
+      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-2xl p-0 shadow-xl backdrop:bg-black/40"
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4 p-6">
         <h2 id={titleId} className="text-lg font-bold text-gray-900">
           本棚に追加
         </h2>
-        <p className="text-gray-800">{seriesTitle}</p>
+        <p className="font-semibold break-words text-gray-800">{seriesTitle}</p>
 
         <div className="flex flex-col gap-1">
           <label htmlFor={inputId} className="text-sm font-semibold text-gray-800">
@@ -74,7 +74,7 @@ export function AddToShelfDialog({ seriesTitle, latestVolume, onClose, onSubmit 
               max={latestVolume ?? undefined}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-              className="w-24 rounded-md border border-gray-400 px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-700 aria-invalid:border-red-600"
+              className="w-24 rounded-lg border border-gray-400 px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-700 aria-invalid:border-red-600"
               {...register('ownedUpTo', { valueAsNumber: true })}
             />
             <span className="text-gray-800">巻まで</span>

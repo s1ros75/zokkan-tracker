@@ -1,6 +1,7 @@
 'use client';
 
 import { useLiveQuery } from 'dexie-react-hooks';
+import { CircleCheck, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { SERIES_CARD_FRAGMENT } from '@/components/series/seriesCardFragment';
@@ -28,7 +29,12 @@ export function AddToShelfButton({ series: seriesRef }: { series: FragmentType<t
   const latestVolume = series.volumes.at(-1)?.number ?? null;
 
   const handleSubmit = async ({ ownedUpTo }: AddToShelfFormValues) => {
-    await addToShelf(db, { seriesId: series.id, title: series.title, author: series.author, ownedUpTo });
+    await addToShelf(db, {
+      seriesId: series.id,
+      title: series.title,
+      author: series.author,
+      ownedUpTo,
+    });
     setOpen(false);
     setMessage(`「${series.title}」を本棚に追加しました`);
     // データを保存し始めたので、消されにくくするようブラウザに頼む（結果は待たない。認められなくても使える）
@@ -38,9 +44,13 @@ export function AddToShelfButton({ series: seriesRef }: { series: FragmentType<t
   return (
     <div className="flex flex-col items-end gap-1">
       {entry === undefined ? null : entry ? (
-        <span className="rounded-md bg-green-50 px-3 py-2 text-sm font-semibold text-green-800">本棚にあります</span>
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800">
+          <CircleCheck aria-hidden className="size-4" />
+          本棚にあります
+        </span>
       ) : (
         <Button variant="secondary" onClick={() => setOpen(true)}>
+          <Plus aria-hidden className="size-4" />
           本棚に追加
         </Button>
       )}

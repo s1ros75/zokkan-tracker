@@ -1,7 +1,8 @@
+import type { PillTone } from '@/components/ui/Pill';
 import { type ReleaseDate, formatReleaseDate } from '@/domain/releaseDate';
 import { classifyNextVolume, findMissingVolumes, findNextVolume } from '@/domain/shelf';
 
-export type BadgeTone = 'warning' | 'info' | 'neutral' | 'success';
+export type BadgeTone = PillTone;
 
 export type ShelfItemSummary = {
   /** 持っている巻の説明。例: "14巻まで持っています（抜け: 3巻）" */

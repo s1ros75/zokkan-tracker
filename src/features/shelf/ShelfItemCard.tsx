@@ -1,13 +1,9 @@
+import { BookMarked, CalendarClock } from 'lucide-react';
 import Link from 'next/link';
 
-import type { BadgeTone, ShelfItemSummary } from './summarizeShelfItem';
+import { Pill } from '@/components/ui/Pill';
 
-const BADGE_CLASSES: Record<BadgeTone, string> = {
-  warning: 'bg-amber-100 text-amber-900',
-  info: 'bg-blue-100 text-blue-800',
-  neutral: 'bg-gray-100 text-gray-800',
-  success: 'bg-green-100 text-green-800',
-};
+import type { ShelfItemSummary } from './summarizeShelfItem';
 
 type ShelfItemCardProps = {
   title: string;
@@ -21,28 +17,39 @@ type ShelfItemCardProps = {
 /** 本棚の1件。持っている巻と、次の巻の状態を出す */
 export function ShelfItemCard({ title, author, href, summary, loadingLatest = false }: ShelfItemCardProps) {
   return (
-    <article className="rounded-lg border border-gray-200 bg-white p-4">
-      <h3 className="text-base font-bold break-words">
-        <Link href={href} className="text-gray-900 underline-offset-2 hover:underline">
-          {title}
-        </Link>
-      </h3>
-      {author && <p className="mt-1 text-sm text-gray-600">{author}</p>}
-      <p className="mt-2 text-sm text-gray-800">{summary.owned}</p>
-      {summary.next ? (
-        <p className="mt-1 text-sm text-gray-800">
-          {summary.next.text}
-          {summary.next.badge && (
-            <span
-              className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE_CLASSES[summary.next.badge.tone]}`}
-            >
-              {summary.next.badge.label}
-            </span>
-          )}
+    <article className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 bg-white p-4 transition-shadow hover:shadow-md">
+      <div>
+        <h3 className="font-bold break-words text-gray-900">
+          <Link
+            href={href}
+            className="underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            {title}
+          </Link>
+        </h3>
+        {author && <p className="mt-0.5 text-sm text-gray-600">{author}</p>}
+      </div>
+      <div className="mt-auto flex flex-col gap-1.5 text-sm text-gray-800">
+        <p className="flex items-start gap-2">
+          <BookMarked aria-hidden className="mt-0.5 size-4 shrink-0 text-violet-600" />
+          <span>{summary.owned}</span>
         </p>
-      ) : (
-        loadingLatest && <p className="mt-1 text-sm text-gray-600">最新巻を確認しています…</p>
-      )}
+        {summary.next ? (
+          <p className="flex items-start gap-2">
+            <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0 text-blue-600" />
+            <span>
+              {summary.next.text}
+              {summary.next.badge && (
+                <Pill tone={summary.next.badge.tone} className="ml-2">
+                  {summary.next.badge.label}
+                </Pill>
+              )}
+            </span>
+          </p>
+        ) : (
+          loadingLatest && <p className="text-gray-600">最新巻を確認しています…</p>
+        )}
+      </div>
     </article>
   );
 }

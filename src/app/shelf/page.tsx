@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { PageHero } from '@/components/layout/PageHero';
 import { PageMain } from '@/components/layout/PageMain';
+import { BackupPanel } from '@/features/backup/BackupPanel';
 import { ShelfList } from '@/features/shelf/ShelfList';
 
 export const metadata: Metadata = { title: '本棚 | 続刊トラッカー' };
@@ -15,6 +16,9 @@ export default function ShelfPage() {
       </PageHero>
       <div className="mt-10">
         <ShelfList />
+      </div>
+      <div className="mt-12">
+        <BackupPanel />
       </div>
     </PageMain>
   );

@@ -101,6 +101,11 @@ function Welcome() {
             漫画を検索して本棚に追加する
           </Link>
         </p>
+        <p className="mt-4 text-sm">
+          <Link href="/shelf#backup" className="text-blue-800 underline underline-offset-2">
+            書き出したバックアップから本棚を戻す
+          </Link>
+        </p>
       </PageHero>
       <FeatureStrip features={FEATURES} />
     </div>

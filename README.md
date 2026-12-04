@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/s1ros75/zokkan-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/s1ros75/zokkan-tracker/actions/workflows/ci.yml)
 
-> 公開準備中です（2027年2月末までに公開予定）。画面はすべてそろい、CI ですべてのテストが通っています。
+**https://zokkan-tracker.vercel.app**（アカウント登録なしで、すぐ使えます）
 
 ![ホーム画面：次の巻を「発売済み・未購入」「30日以内に発売」に分けて並べる](docs/images/home.png)
 

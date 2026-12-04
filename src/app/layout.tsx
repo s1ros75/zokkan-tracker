@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Noto_Sans_JP } from 'next/font/google';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -18,6 +18,12 @@ const notoSansJp = Noto_Sans_JP({
 export const metadata: Metadata = {
   title: '続刊トラッカー',
   description: '集めている漫画の次の巻の発売日を追いかけて、買い忘れと二重買いを防ぐ',
+  // iPhone でホーム画面に追加したときの名前と、アドレスバーなしで開く設定
+  appleWebApp: { capable: true, title: '続刊トラッカー', statusBarStyle: 'default' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

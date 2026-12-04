@@ -1,4 +1,4 @@
-import { Code, Database, HardDrive, type LucideIcon, Wrench } from 'lucide-react';
+import { Code, Database, HardDrive, type LucideIcon, Smartphone, Wrench } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -144,6 +144,20 @@ export default function AboutPage() {
           <p>
             サーバーに送るのは、検索するときの検索語と、最新巻を調べるときの本棚のシリーズの識別子（タイトルと著者）だけです。これらは国立国会図書館サーチに問い合わせるためだけに使います。同じ検索を速くするため、検索語ごとの結果を最大6時間サーバーのメモリに一時的に置きますが、誰が検索したか、誰の本棚かは記録しません。持っている巻の記録は送りません。
           </p>
+        </Section>
+
+        <Section id="home-screen" title="ホーム画面に追加する" Icon={Smartphone} tone="blue">
+          <p>
+            スマートフォンのホーム画面に追加すると、アプリのように開けます。iPhone・iPad では、Safari の共有ボタンから「ホーム画面に追加」を選んでください。
+          </p>
+          <ul className="list-disc pl-5">
+            <li>
+              iPhone・iPad の Safari は、しばらく開かないサイトのデータを消すことがあります。ホーム画面に追加したアイコンから開けば、本棚が消えにくくなります。
+            </li>
+            <li>
+              iPhone・iPad では、Safari とホーム画面のアイコンで本棚が別々に保存されます。Safari で作った本棚は、本棚の画面の「バックアップ」で書き出し、ホーム画面のアイコンから開いて読み込むと移せます。
+            </li>
+          </ul>
         </Section>
 
         <Section id="source-code" title="ソースコード" Icon={Code} tone="violet">
